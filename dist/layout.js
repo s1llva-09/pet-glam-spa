@@ -108,7 +108,7 @@ ${data.salons.map(s => `<button type="button" class="salon-option" data-salon="$
     document.querySelectorAll('[data-book]').forEach(a => { a.href = bookUrl(); a.setAttribute('aria-label', `Book now at ${s.name} on Square`); });
     document.querySelectorAll('[data-salon-name]').forEach(n => { n.textContent = s.name; });
     document.querySelectorAll('[data-salon-tel]').forEach(a => { a.href = telHref(s.phone); });
-    document.querySelectorAll('[data-salon]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.salon === s.id)));
+    document.querySelectorAll('button[data-salon]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.salon === s.id)));
   }
   function setSalon(id, message) {
     if (!find(id)) return;
@@ -139,7 +139,7 @@ ${data.salons.map(s => `<button type="button" class="salon-option" data-salon="$
     const change = e.target.closest('[data-change]');
     if (change) { closeMenu(); openSheet(change); return; }
     if (e.target.closest('[data-close]')) { closeSheet(); return; }
-    const option = e.target.closest('[data-salon]');
+    const option = e.target.closest('button[data-salon]');
     if (option) {
       setSalon(option.dataset.salon, '');
       if (option.closest('#salon-sheet')) closeSheet();
