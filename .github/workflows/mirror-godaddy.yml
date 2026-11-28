@@ -1,0 +1,37 @@
+# Copies Pet Glam Spa's own photos from the old GoDaddy site (petglamspa.com)
+# into the "originals" branch, so they survive if the GoDaddy site is cancelled.
+# Stock (Getty) images are licensed to GoDaddy only and are deliberately skipped.
+name: Mirror GoDaddy photos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mirror-godaddy.yml']
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: originals }
+      - name: Download
+        run: |
+          mkdir -p godaddy && cd godaddy
+          BASE="https://img1.wsimg.com/isteam/ip/471c6b57-bf27-4cde-a5f1-ddda68f9030e"
+          for n in IMG_7926.jpeg IMG_7721.jpeg IMG_5911.jpg IMG_7791.jpeg IMG_6798.jpeg \
+            2506fb08-99c2-4858-b5dd-1abd9f40574e.jpeg IMG_5907.jpg IMG_3828.jpeg IMG_5910.jpg \
+            B1C0EB0B-A820-42F9-AE0E-2F947EDC7229.jpeg IMG_3830.jpeg 79512CBD-B15F-4B6C-9C02-20F6519B5D99.jpeg \
+            82a5cbdc-32e9-48f0-a279-eb6466d083ed.jpeg a51ca756-da01-4cee-8f7d-dded3c712ffb.jpeg \
+            "Pet%20Glam%20Color.jpeg" "Screenshot%202025-11-20%20at%2010.51.55%E2%80%AFPM.png" \
+            6d269c8b-e9e2-422e-b5af-79244a4b0a30.jpeg IMG_9858.jpeg IMG_3257.webp IMG_3256.webp blob.png; do
+            out=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.unquote(sys.argv[1]).replace(" ","-").replace(" ","-"))' "$n")
+            [ -f "$out" ] || curl -sfL -A "Mozilla/5.0" -o "$out" "$BASE/$n" || echo "FAILED $n"
+          done
+          ls -la
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add godaddy
+          git diff --cached --quiet || (git commit -m "Mirror photos from petglamspa.com" && git push)
