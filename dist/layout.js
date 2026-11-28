@@ -1,0 +1,191 @@
+/* Pet Glam Spa — shared header, footer, mobile booking bar and salon choice (every page) */
+(function () {
+  'use strict';
+  const data = window.PET_GLAM_DATA;
+  if (!data) return;
+
+  /* ---------- Salon state ---------- */
+  const KEY = 'petglam-salon';
+  const store = {
+    get() { try { return localStorage.getItem(KEY); } catch (_) { return null; } },
+    set(v) { try { localStorage.setItem(KEY, v); } catch (_) {} }
+  };
+  const find = (id) => data.salons.find(s => s.id === id);
+  const body = document.body;
+  const home = body.dataset.page === 'home';
+  const pageSalon = find(body.dataset.salon) ? body.dataset.salon : null;
+  const fromUrl = new URLSearchParams(window.location.search).get('salon');
+  const known = pageSalon || (find(fromUrl) && fromUrl) || (find(store.get()) && store.get()) || null;
+  let current = known || data.salons[0].id;
+  if (pageSalon || find(fromUrl)) store.set(current);
+
+  const salon = () => find(current);
+  const bookUrl = (serviceId, s = salon()) => `${data.square}/location/${s.square}/services${serviceId ? '/' + serviceId : ''}`;
+  const telHref = (phone) => 'tel:+1' + phone.replace(/\D/g, '');
+  const mapsUrl = (s) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`Pet Glam Spa ${s.street} ${s.city}`);
+  const escape = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = (n) => '$' + n;
+  const hourLabel = (h) => (h % 12 || 12) + (h < 12 ? ' am' : ' pm');
+  function openNow(s, date = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }))) {
+    const [open, close] = s.week[date.getDay()] || [];
+    const h = date.getHours() + date.getMinutes() / 60;
+    if (open === undefined) return 'Closed today';
+    if (h < open) return `Opens today at ${hourLabel(open)}`;
+    if (h < close) return `Open today until ${hourLabel(close)}`;
+    const next = s.week[(date.getDay() + 1) % 7];
+    return `Closed now · opens tomorrow at ${hourLabel(next[0])}`;
+  }
+  const link = (hash) => (home ? '' : '/') + hash;
+
+  /* ---------- Shared markup ---------- */
+  const mark = (size) => `<img class="brand-mark" src="/assets/logo-mark.webp" alt="" width="${size}" height="${size}">`;
+  const brand = (size) => `${mark(size)}<b class="brand-text">Pet Glam Spa<small>BOUTIQUE · GROOMING · WELLNESS</small></b>`;
+  const pin = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  const target = 'target="_blank" rel="noopener"';
+
+  const header = `<header class="site-header">
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<div class="nav-shell">
+<a class="brand" href="/" aria-label="Pet Glam Spa home">${brand(52)}</a>
+<nav id="navigation" class="site-nav" aria-label="Main navigation">
+<a href="${link('#services')}">Services &amp; Pricing</a><a href="${link('#locations')}">Locations</a><a href="${link('#faqs')}">FAQs</a>
+</nav>
+<div class="header-book">
+<p class="book-where">${pin}<span><span class="sr-only">Booking at </span><strong data-salon-name></strong></span><button type="button" class="change-salon" data-change>Change</button></p>
+<a class="button button-pink" data-book href="${bookUrl()}" ${target}>Book Now</a>
+</div>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span></span><span></span></button>
+</div>
+</header>`;
+
+  const footer = `<footer class="site-footer">
+<div class="footer-top"><a class="brand" href="/">${brand(64)}</a><p>Groomed with love.<br>Styled with glam.</p></div>
+<div class="footer-links">
+<div><p>Services</p><a href="/dog-grooming">Dog Grooming</a><a href="/cat-grooming">Cat Grooming</a><a href="${link('#extras')}">Spa Extras</a></div>
+<div><p>Locations</p>${data.salons.map(s => `<a href="/${s.slug}">${escape(s.name)}</a>`).join('')}</div>
+<div><p>Follow</p><a href="https://www.instagram.com/petglamspa.official/" ${target}>Instagram</a><a href="https://petglamspa.com/" ${target}>Current website</a></div>
+</div>
+<div class="footer-bottom"><span>Design demonstration · Service details pending salon approval</span><span>Designed &amp; developed by Código do Zero</span></div>
+</footer>`;
+
+  const bar = `<div class="mobile-booking" id="mobile-booking">
+<p class="mb-where"><span>Booking at</span><strong data-salon-name></strong><button type="button" class="change-salon" data-change>Change</button></p>
+<a class="button button-pink" data-book href="${bookUrl()}" ${target}>Book Now</a>
+</div>`;
+
+  const sheet = `<div class="salon-sheet" id="salon-sheet" hidden>
+<div class="sheet-backdrop" data-close></div>
+<div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+<div class="sheet-head"><p id="sheet-title">Choose your salon</p><button type="button" class="sheet-close" data-close aria-label="Close">×</button></div>
+${data.salons.map(s => `<button type="button" class="salon-option" data-salon="${s.id}" aria-pressed="false"><strong>${escape(s.name)}</strong><span>${escape(s.street)} · ${escape(openNow(s))}</span></button>`).join('')}
+<button type="button" class="locate" data-locate>${pin}Find my closest salon</button>
+<p class="salon-status" data-salon-status aria-live="polite"></p>
+</div>
+</div>`;
+
+  const put = (name, html) => { const slot = document.querySelector(`[data-layout="${name}"]`); if (slot) slot.outerHTML = html; };
+  put('header', header);
+  put('footer', footer);
+  body.insertAdjacentHTML('beforeend', bar + sheet);
+
+  /* ---------- Rendering ---------- */
+  const listeners = [];
+  function render() {
+    const s = salon();
+    document.querySelectorAll('[data-book]').forEach(a => { a.href = bookUrl(); a.setAttribute('aria-label', `Book now at ${s.name} on Square`); });
+    document.querySelectorAll('[data-salon-name]').forEach(n => { n.textContent = s.name; });
+    document.querySelectorAll('[data-salon-tel]').forEach(a => { a.href = telHref(s.phone); });
+    document.querySelectorAll('[data-salon]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.salon === s.id)));
+  }
+  function setSalon(id, message) {
+    if (!find(id)) return;
+    current = id;
+    store.set(id);
+    render();
+    if (message !== undefined) setStatus(message);
+    listeners.forEach(fn => fn(salon()));
+  }
+  const setStatus = (text) => document.querySelectorAll('[data-salon-status]').forEach(p => { p.textContent = text; });
+
+  /* ---------- Change salon sheet ---------- */
+  const sheetEl = document.getElementById('salon-sheet');
+  let returnFocus = null;
+  function openSheet(trigger) {
+    returnFocus = trigger || null;
+    sheetEl.hidden = false;
+    body.classList.add('sheet-open');
+    const pressed = sheetEl.querySelector('[aria-pressed="true"]');
+    (pressed || sheetEl.querySelector('.salon-option')).focus();
+  }
+  function closeSheet() {
+    sheetEl.hidden = true;
+    body.classList.remove('sheet-open');
+    if (returnFocus) returnFocus.focus();
+  }
+  document.addEventListener('click', (e) => {
+    const change = e.target.closest('[data-change]');
+    if (change) { closeMenu(); openSheet(change); return; }
+    if (e.target.closest('[data-close]')) { closeSheet(); return; }
+    const option = e.target.closest('[data-salon]');
+    if (option) {
+      setSalon(option.dataset.salon, '');
+      if (option.closest('#salon-sheet')) closeSheet();
+    }
+  });
+
+  /* ---------- Nearest salon ---------- */
+  const toRad = (d) => d * Math.PI / 180;
+  function miles(a, b) {
+    const dLat = toRad(b.lat - a.lat), dLng = toRad(b.lng - a.lng);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+    return 3958.8 * 2 * Math.asin(Math.sqrt(h));
+  }
+  const setLocating = (busy) => document.querySelectorAll('[data-locate]').forEach(b => { b.disabled = busy; });
+  function findNearest(automatic) {
+    if (!('geolocation' in navigator)) {
+      if (!automatic) setStatus('Location isn’t available in this browser. Choose your salon above.');
+      return;
+    }
+    setLocating(true);
+    if (!automatic) setStatus('Finding the salon closest to you…');
+    navigator.geolocation.getCurrentPosition(pos => {
+      setLocating(false);
+      const here = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      const nearest = data.salons.map(s => ({ s, d: miles(here, s) })).sort((a, b) => a.d - b.d)[0];
+      const distance = nearest.d < 1 ? 'less than a mile' : `about ${Math.round(nearest.d)} mi`;
+      setSalon(nearest.s.id, `${nearest.s.name} is your closest salon, ${distance} away.`);
+      document.dispatchEvent(new CustomEvent('petglam:nearest', { detail: nearest.s.id }));
+    }, () => {
+      setLocating(false);
+      setStatus(automatic ? '' : 'We couldn’t get your location. Choose your salon above.');
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+  }
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-locate]')) findNearest(false); });
+
+  /* ---------- Mobile menu ---------- */
+  const menu = document.querySelector('.menu-toggle'), nav = document.getElementById('navigation');
+  function closeMenu() {
+    if (!body.classList.contains('menu-open')) return;
+    body.classList.remove('menu-open');
+    menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', 'Open menu');
+  }
+  menu.addEventListener('click', () => {
+    const open = !body.classList.contains('menu-open');
+    body.classList.toggle('menu-open', open);
+    menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!sheetEl.hidden) closeSheet();
+    else if (body.classList.contains('menu-open')) { closeMenu(); menu.focus(); }
+  });
+
+  /* ---------- Public API ---------- */
+  window.PetGlam = { data, salon, find, setSalon, bookUrl, telHref, mapsUrl, openNow, escape, money, link,
+    onChange(fn) { listeners.push(fn); } };
+
+  render();
+  // First visit on the home page with no salon chosen yet: suggest the closest one.
+  if (home && !known) setTimeout(() => findNearest(true), 900);
+})();

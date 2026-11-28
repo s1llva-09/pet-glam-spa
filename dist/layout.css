@@ -1,0 +1,233 @@
+/* Pet Glam Spa: shared header, menu, booking bar, salon sheet, hero booking, reviews, footer and inner pages. */
+
+/* ---------- Header ---------- */
+.header-slot{min-height:89px;background:var(--ink)}
+.brand{display:inline-flex;align-items:center;gap:14px}
+.brand-mark{width:52px;height:52px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 1px #ffffff1f,0 6px 18px #00000040}
+.brand-text{display:block;font-weight:400}
+.brand-text small{display:block;font:8px/1.3 Arial,sans-serif;letter-spacing:.16em;margin-top:8px;color:#b6b1b4}
+.site-nav{margin-left:auto}
+.header-book{display:flex;align-items:center;gap:16px}
+.book-where{display:flex;align-items:center;gap:7px;margin:0;font-size:11px;color:#d9ccd4;white-space:nowrap}
+.book-where .ui-icon{width:14px;height:14px;flex-basis:14px;color:var(--pink)}
+.book-where strong{color:#fff;font-weight:600}
+.change-salon{background:none;border:0;padding:2px 0;font-size:11px;font-weight:600;color:#f39ccf;text-decoration:underline;text-underline-offset:3px}
+.change-salon:hover{color:#fff}
+.header-book .button{padding:13px 24px}
+
+/* ---------- Mobile menu ---------- */
+@media(max-width:900px){
+  .site-nav{display:none;position:absolute;top:100%;left:0;right:0;height:calc(100vh - 100%);height:calc(100dvh - 76px);margin:0;flex-direction:column;align-items:stretch;gap:0;padding:14px 22px 40px;background:#0b0b0b;border-top:1px solid #ffffff1a;overflow-y:auto;z-index:25}
+  .menu-open .site-nav{display:flex}
+  .site-nav>a:not(.button){font:400 30px/1.2 Georgia,serif;letter-spacing:-.03em;padding:20px 0;border-bottom:1px solid #ffffff17}
+  .site-nav>a:not(.button)::after{display:none}
+  .menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:6px;background:transparent;border:1px solid #ffffff35;border-radius:4px;width:40px;height:40px;padding:10px;flex:0 0 auto}
+  .menu-toggle span{height:1px;background:#fff;width:100%;transition:transform .2s ease}
+  .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .header-book{margin-left:auto}
+  body.menu-open{overflow:hidden}
+}
+
+/* ---------- Change salon sheet ---------- */
+.salon-sheet{position:fixed;inset:0;z-index:60}
+.sheet-backdrop{position:absolute;inset:0;background:#0d040999}
+.sheet-panel{position:absolute;top:104px;right:max(20px,calc((100vw - 1240px)/2 + 28px));width:340px;background:#fff;border-radius:14px;padding:18px;display:grid;gap:8px;box-shadow:0 24px 60px #12050c55}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.sheet-head p{margin:0;font:400 22px/1.2 Georgia,serif;letter-spacing:-.03em}
+.sheet-close{background:#f5f3f4;border:0;border-radius:50%;width:32px;height:32px;font-size:20px;line-height:1;color:var(--ink)}
+.sheet-panel .salon-option{width:100%}
+.sheet-panel .locate{justify-self:start;margin-top:6px}
+.sheet-open{overflow:hidden}
+
+/* ---------- Mobile booking bar ---------- */
+.mobile-booking{display:none}
+@media(max-width:720px){
+  .header-book{display:none}
+  .mobile-booking{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--border);box-shadow:0 -4px 22px #3114231a}
+  .mobile-booking a.button{flex:0 0 auto;padding:14px 26px;font-size:13px;border-radius:6px;border:0;background:var(--pink);color:#fff}
+  .mb-where{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:10px;margin:0;min-width:0}
+  .mb-where span{grid-column:1/-1;font-size:9px;letter-spacing:.06em;color:var(--muted)}
+  .mb-where strong{font:400 18px/1.2 Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
+  .mb-where .change-salon{color:var(--pink-dark);font-size:11px;align-self:center}
+  .menu-open .mobile-booking,.sheet-open .mobile-booking{display:none}
+  .header-slot{min-height:76px}
+  .brand{gap:11px}.brand-mark{width:42px;height:42px}
+  .sheet-panel{top:auto;left:0;right:0;bottom:0;width:auto;border-radius:18px 18px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
+}
+
+/* ---------- Hero booking ---------- */
+.hero-kicker{font:italic 400 16px/1.4 Georgia,serif;letter-spacing:0;color:var(--pink-dark);margin-bottom:18px}
+.hero h1{margin-bottom:22px}
+.hero-where{display:flex;align-items:center;gap:9px;margin:0 0 26px;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+.hero-where::before{content:"";width:7px;height:7px;background:var(--pink);transform:rotate(45deg)}
+.hero-book{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:520px}
+.book-card{position:relative;display:flex;flex-direction:column;gap:3px;padding:17px 18px 15px;border-radius:12px;background:var(--pink);color:#fff;box-shadow:0 10px 26px #d62f9430;transition:background .2s ease,transform .25s var(--ease-spa,ease)}
+.book-card:hover{background:var(--pink-dark);transform:translateY(-2px)}
+.book-card-cta{font:400 21px/1.15 Georgia,serif;letter-spacing:-.03em;margin-bottom:5px}
+.book-card-addr{font-size:11px;opacity:.95}
+.book-card-open{font-size:10px;opacity:.78}
+.book-card-tag{position:absolute;top:-10px;right:12px;background:#fff;color:var(--pink-dark);font-size:9px;font-weight:600;padding:4px 9px;border-radius:20px;box-shadow:0 3px 10px #3114231f}
+.hero-services{margin-top:22px}
+
+/* ---------- Reviews (live from Google) ---------- */
+.reviews{max-width:var(--max);margin:auto;padding:90px 28px 0;display:grid;grid-template-columns:minmax(260px,.72fr) 1.5fr;gap:56px;align-items:start}
+.reviews-score h2{margin-bottom:26px}
+.score{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.score strong{font:400 96px/.85 Georgia,serif;letter-spacing:-.06em;color:var(--pink)}
+.score div{display:grid;gap:6px;font-size:12px;color:var(--muted)}
+.stars{color:var(--pink);letter-spacing:2px;font-size:15px;line-height:1}
+.stars-off{color:#ecd9e4}
+.fresh{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:8px 13px;border-radius:20px;background:#fdf0f7;color:var(--pink-dark);font-size:11px;font-weight:600}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 0 #d62f9466;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px #d62f9400}100%{box-shadow:0 0 0 0 #d62f9400}}
+.faces{display:flex;align-items:center;gap:12px;margin:0 0 22px;font-size:12px;line-height:1.5;color:var(--muted)}
+.face-stack{display:flex;flex:0 0 auto}
+.face-stack img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-10px;background:#f3d5e6}
+.face-stack img:first-child{margin-left:0}
+.reviews-stage{min-width:0}
+.reviews-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px)/2);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px}
+.reviews-track::-webkit-scrollbar{display:none}
+.review-card{margin:0;display:flex;flex-direction:column;gap:14px;border:1px solid var(--border);border-radius:16px;padding:24px;background:#fff;scroll-snap-align:start;min-height:270px;box-shadow:0 8px 30px #3114230a}
+.review-card:first-child{background:linear-gradient(160deg,#fff,#fdf1f7);border-color:#f0cfe2}
+.review-top{display:flex;align-items:center;gap:12px}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#f3d5e6}
+.avatar-initial{display:grid;place-items:center;background:var(--pink);color:#fff;font:400 18px Georgia,serif}
+.review-top figcaption strong{display:block;font-size:13px}
+.review-top figcaption span{font-size:11px;color:var(--muted)}
+.review-card blockquote{margin:0;font:400 16px/1.6 Georgia,serif;letter-spacing:-.01em;color:var(--ink);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.review-card blockquote::before{content:"\201C";display:block;font:64px/.5 Georgia,serif;color:#f1bcd9;height:24px}
+.review-card.is-open blockquote{display:block;overflow:visible}
+.review-more{align-self:flex-start;margin-top:auto;background:none;border:0;padding:0;font-size:11px;font-weight:600;color:var(--pink-dark);text-decoration:underline;text-underline-offset:3px}
+.reviews-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.reviews-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:#fff;color:var(--ink);display:grid;place-items:center;transition:border-color .2s ease,color .2s ease}
+.reviews-nav button:hover{border-color:var(--pink);color:var(--pink-dark)}
+.review-card.is-skeleton{background:linear-gradient(100deg,#fbf5f8 30%,#f4e6ee 50%,#fbf5f8 70%) 0 0/300% 100%;animation:shimmer 1.4s linear infinite;border-color:#f1e4eb;box-shadow:none}
+@keyframes shimmer{to{background-position:-100% 0}}
+.reviews-fallback{display:none;margin:20px 0 0;font:italic 20px/1.4 Georgia,serif;color:var(--muted);max-width:420px}
+.is-fallback .reviews-stage,.is-fallback .reviews-track{display:none}
+.is-fallback .reviews-fallback{display:block}
+.reviews.reviews-strip{display:block;padding:64px 28px}
+.reviews-strip .reviews-track{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:0}
+.reviews-strip .section-heading .text-link{margin-bottom:6px}
+
+/* ---------- Home: locations + services link ---------- */
+.salon-card h3 a:hover{color:var(--pink-dark)}
+.pricing-note .text-link{font-size:10px;margin-left:6px;padding-bottom:3px}
+.maybe{font-size:9px;color:var(--pink-dark);font-weight:600}
+
+/* ---------- Footer ---------- */
+.footer-links{display:grid;grid-template-columns:repeat(3,minmax(0,180px));gap:30px;padding:0 0 34px}
+.footer-links p{margin:0 0 10px;font-size:10px;font-weight:600;letter-spacing:.06em;color:#f39ccf}
+.footer-links a{display:block;font-size:12px;color:#ddd1d8;padding:4px 0}
+.footer-links a:hover{color:#fff}
+.footer-top .brand-mark{width:64px;height:64px}
+
+/* ---------- Inner pages ---------- */
+.page-hero{max-width:var(--max);margin:auto;padding:64px 28px 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.crumbs{display:flex;gap:9px;font-size:11px;color:var(--muted);margin-bottom:22px}
+.crumbs a{color:var(--ink);border-bottom:1px solid #d9c6d1}
+.page-hero h1{font-size:clamp(48px,6vw,82px);line-height:1.02;letter-spacing:-.055em;margin:0 0 20px}
+.page-hero h1 em{color:var(--pink);font-weight:400}
+.open-now{display:flex;align-items:center;gap:9px;font-size:13px;margin-bottom:24px}
+.open-now .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px #d62f9422}
+.page-actions{display:flex;flex-wrap:wrap;gap:10px}
+.page-lede{font-size:15px;line-height:1.75;color:var(--muted);max-width:430px;margin-bottom:26px}
+.salon-facts{margin:0;border:1px solid var(--border);border-radius:14px;padding:6px 26px;background:linear-gradient(160deg,#fff,#fdf5f9)}
+.salon-facts>div{padding:20px 0}
+.salon-facts>div+div{border-top:1px solid var(--border)}
+.salon-facts dt{font-size:10px;font-weight:600;color:var(--pink);margin-bottom:8px}
+.salon-facts dd{margin:0;font-size:14px;line-height:1.7}
+.salon-facts .text-link{margin-top:6px;font-size:11px}
+.hours-row{display:flex;justify-content:space-between;max-width:280px}
+.page-section{max-width:var(--max);margin:auto;padding:64px 28px}
+.page-section+.page-section{border-top:1px solid var(--border)}
+.menu-groups{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.menu-group h3{font-size:26px;margin:0 0 8px}
+.menu-rows{list-style:none;margin:0 0 18px;padding:0}
+.menu-rows li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:18px;padding:15px 0;border-bottom:1px solid var(--border)}
+.menu-rows li>a:first-child strong{display:block;font:400 19px/1.2 Georgia,serif;letter-spacing:-.02em}
+.menu-rows li>a:first-child span{font-size:11px;color:var(--muted)}
+.menu-rows li>a:first-child:hover strong{color:var(--pink-dark)}
+.row-price{font:400 21px/1 Georgia,serif;color:var(--pink);letter-spacing:-.04em;white-space:nowrap}
+.row-price small{font:9px Arial,sans-serif;letter-spacing:0;color:var(--muted);margin-right:4px}
+.menu-rows .button{padding:9px 16px;font-size:11px;border-color:#bfb0b8}
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.policy-list{list-style:none;margin:0;padding:0}
+.policy-list li{padding:18px 0;border-top:1px solid var(--border);font-size:13px;color:var(--muted);line-height:1.7}
+.policy-list strong{display:block;font:400 20px/1.3 Georgia,serif;color:var(--ink);letter-spacing:-.02em;margin-bottom:4px}
+.map-section{padding-top:0}
+.page-section.map-section{border-top:0}
+.map-section iframe{width:100%;height:380px;border:0;border-radius:14px;background:#f3e4ec}
+.other-salon{background:var(--ink);color:#fff;display:flex;align-items:center;gap:26px;padding:38px max(28px,calc((100vw - 1184px)/2))}
+.other-salon p{flex:1;margin:0;font:400 28px/1.2 Georgia,serif;letter-spacing:-.03em}
+.other-salon .text-link{color:#fff;border-color:#ffffff55}
+.page-hero-photo{margin:0}
+.page-hero-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:90px 12px 12px 12px;background:#f3d5e6}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{border:1px solid var(--border);border-radius:24px;padding:10px 15px;font-size:12px;font-weight:600;transition:border-color .2s ease}
+.jump a:hover{border-color:var(--pink)}
+.jump small{font-weight:400;color:var(--muted);margin-left:4px}
+.details{display:grid;gap:26px;padding-top:20px}
+.detail-card{border:1px solid var(--border);border-radius:14px;padding:32px;scroll-margin-top:110px}
+.detail-card>header{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:20px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+.detail-time{grid-column:1/-1;margin:0 0 8px;font-size:10px;font-weight:600;color:var(--pink)}
+.detail-card h2{margin:0;font-size:clamp(34px,3.6vw,46px)}
+.detail-card .official-name{grid-column:1;margin:4px 0 0;font-size:11px;color:var(--muted)}
+.detail-from{grid-column:2;grid-row:2/4;margin:0;font:400 36px/1 Georgia,serif;color:var(--pink);letter-spacing:-.05em;text-align:right}
+.detail-from small{display:block;font:10px Arial,sans-serif;letter-spacing:0;color:var(--muted);margin-bottom:4px}
+.detail-body{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;padding:24px 0}
+.detail-body h3{font:600 12px Arial,sans-serif;letter-spacing:0;margin:0 0 14px}
+.included{list-style:none;margin:0 0 12px;padding:0}
+.included li{display:flex;gap:10px;font-size:13px;margin-bottom:10px}
+.excludes{font-size:11px;color:var(--muted);margin:8px 0 0}
+.detail-note{margin:14px 0 0;padding:12px 14px;border-radius:8px;background:var(--blush);font-size:12px;line-height:1.7}
+.weight-table{width:100%;min-width:0;font-size:12px}
+.weight-table th{font-weight:400;text-align:left!important;padding:9px 0}
+.weight-table td{text-align:right!important;padding:9px 0;font-family:Georgia,serif;font-size:15px}
+.detail-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:20px;border-top:1px solid var(--border)}
+.detail-foot span{font-size:12px;color:var(--muted);margin-right:6px}
+.detail-foot .button{min-width:150px}
+
+@media(max-width:1000px){
+  .reviews{grid-template-columns:1fr;gap:30px}
+  .reviews-strip .reviews-track{grid-template-columns:1fr 1fr}
+  .page-hero{gap:32px}
+  .menu-groups{gap:32px}
+}
+@media(max-width:720px){
+  .hero-copy{padding:26px 20px 22px}
+  .hero-kicker{font-size:14px;margin-bottom:12px}
+  .hero h1{font-size:46px;line-height:1.04;margin-bottom:16px}
+  .hero-where{margin-bottom:18px;font-size:11px}
+  .hero-book{grid-template-columns:1fr;gap:10px;max-width:none}
+  .book-card{display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:14px 16px}
+  .book-card-cta{font-size:20px;margin:0}
+  .book-card-addr{grid-column:1}
+  .book-card-open{grid-column:2;grid-row:1/3;align-self:center;text-align:right;max-width:110px}
+  .hero-services{margin-top:16px}
+  .reviews{padding:56px 20px 0;gap:24px}
+  .score strong{font-size:72px}
+  .reviews-track{grid-auto-columns:86%;margin:0 -20px;padding:4px 20px 10px;scroll-padding:0 20px}
+  .review-card{min-height:240px;padding:20px}
+  .reviews.reviews-strip{padding:46px 20px}
+  .reviews-strip .reviews-track{grid-template-columns:1fr;margin:0;padding:0}
+  .footer-links{grid-template-columns:1fr 1fr;gap:20px}
+  .page-hero{grid-template-columns:1fr;padding:30px 20px 40px}
+  .page-hero h1{font-size:46px}
+  .salon-facts{padding:2px 20px}
+  .page-section{padding:46px 20px}
+  .menu-groups,.split,.detail-body{grid-template-columns:1fr}
+  .split,.detail-body{gap:22px}
+  .menu-rows li{gap:12px}
+  .menu-rows li>a:first-child strong{font-size:17px}
+  .map-section iframe{height:280px}
+  .other-salon{flex-wrap:wrap;padding:30px 20px;gap:16px}
+  .other-salon p{flex-basis:100%;font-size:23px}
+  .detail-card{padding:22px 18px}
+  .detail-foot span{flex-basis:100%}
+  .detail-foot .button{flex:1;min-width:0}
+  .page-hero-photo{order:-1}
+  .page-hero-photo img{aspect-ratio:4/3;border-radius:60px 10px 10px 10px}
+}
+@media(prefers-reduced-motion:reduce){.review-card.is-skeleton,.pulse{animation:none}}
