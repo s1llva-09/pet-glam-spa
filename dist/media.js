@@ -71,6 +71,14 @@
 <div class="ba-side">${img(b.before, '(max-width: 720px) 46vw, 300px')}<span class="ba-tag">Before</span></div>
 <div class="ba-side">${img(b.after, '(max-width: 720px) 46vw, 300px')}<span class="ba-tag ba-tag-after">After</span></div>
 </div><figcaption><strong>${esc(b.name)}</strong><span>${esc(b.service)} · ${esc(b.note)}</span></figcaption></figure>`;
+  // Before/after slider: the after photo underneath, the before photo clipped on top
+  const compare = (b) => `<figure class="cmp" style="--pos:50%"><div class="cmp-frame">
+${img(b.after, '(max-width: 720px) 92vw, 640px')}
+<div class="cmp-before" aria-hidden="true">${img(b.before, '(max-width: 720px) 92vw, 640px')}</div>
+<span class="cmp-label">Before</span><span class="cmp-label cmp-label-after">After</span>
+<span class="cmp-handle" aria-hidden="true"></span>
+<input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Slide to compare ${esc(b.name)} before and after grooming">
+</div><figcaption><span>${esc(b.name)} · ${esc(b.service)}</span>${esc(b.note)}</figcaption></figure>`;
   const video = (v) => `<figure class="vid"><video muted loop playsinline preload="none" poster="/media/${v.poster}" width="${v.w}" height="${v.h}" aria-label="${esc(v.alt)}"><source src="/media/${v.src}" type="video/mp4"></video><button type="button" class="vid-toggle" aria-label="Pause video"><span></span></button><figcaption>${esc(v.cap)}</figcaption></figure>`;
 
   /* Fill every [data-media] slot: data-media="photos|pairs|videos", data-pet, data-tag, data-limit */
@@ -79,6 +87,7 @@
       const kind = slot.dataset.media, skip = Number(slot.dataset.skip) || 0, limit = skip + (Number(slot.dataset.limit) || Infinity);
       let html = '';
       if (kind === 'pairs') html = beforeAfter.slice(skip, limit).map(pair).join('');
+      if (kind === 'compare') html = beforeAfter.slice(0, 1).map(compare).join('');
       if (kind === 'videos') html = videos.slice(skip, limit).map(video).join('');
       if (kind === 'photos') {
         const list = photos.filter(x => (!slot.dataset.pet || x.pet === slot.dataset.pet) && (!slot.dataset.tag || x.tags.includes(slot.dataset.tag)));
@@ -144,6 +153,11 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
     v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
     btn.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
+  });
+
+  document.addEventListener('input', (e) => {
+    if (!e.target.classList.contains('cmp-range')) return;
+    e.target.closest('.cmp').style.setProperty('--pos', e.target.value + '%');
   });
 
   window.PetGlamMedia = { photos, beforeAfter, videos, fill };

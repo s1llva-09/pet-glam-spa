@@ -85,6 +85,9 @@ ${r.text.length > 220 ? '<button type="button" class="review-more" aria-expanded
     .then(d => {
       if (!d || !d.ok || !d.reviews || !d.reviews.length) throw new Error('no reviews');
       blocks.forEach(b => render(b, d));
+      // Live numbers elsewhere on the page (hero stats)
+      document.querySelectorAll('[data-live="rating"]').forEach(n => { n.textContent = Number(d.rating).toFixed(1); });
+      document.querySelectorAll('[data-live="count"]').forEach(n => { n.textContent = Number(d.count).toLocaleString('en-US'); });
     })
     .catch(() => blocks.forEach(b => {
       b.classList.add('is-fallback');
