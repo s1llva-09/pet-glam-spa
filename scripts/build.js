@@ -84,7 +84,9 @@ function head(html, p) {
 <meta property="og:title" content="${esc(p.ogTitle || p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${media(p.image)}">
+<meta property="og:image" content="${SITE}/media/og/${p.image.replace('/', '-')}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(p.imageAlt || 'Pet Glam Spa grooming')}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
@@ -109,24 +111,32 @@ const postPhoto = (slug) => /cat|purr/.test(slug) ? 'salon/cat-spa-turban' : /do
 const pic = (src, alt, sizes, eager) => `<img src="/media/${src}-1000.webp" srcset="/media/${src}-560.webp 560w, /media/${src}-1000.webp 1000w" sizes="${sizes}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 const card = (b) => `<article class="post-card"><a href="/f/${b.slug}"><figure>${pic(postPhoto(b.slug), '', '(max-width: 720px) 92vw, 30vw')}</figure><p class="post-meta"><time datetime="${b.date}">${longDate(b.date)}</time> · ${b.minutes} min read</p><h3>${esc(b.title)}</h3><p>${esc(b.desc)}</p></a></article>`;
 
+// GoDaddy's post descriptions are short; extend them with the opening paragraph, up to ~155 characters.
+function postDesc(b) {
+  if (b.desc.length >= 110) return b.desc;
+  const first = (b.html.match(/<p>([\s\S]*?)<\/p>/) || [, ''])[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  let text = (b.desc.replace(/[.!?]?$/, '.') + ' ' + first).trim();
+  if (text.length > 155) text = text.slice(0, 152).replace(/\s+\S*$/, '') + '…';
+  return text;
+}
 const pages = [];
 function write(file, html) { const f = path.join(OUT, file); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); }
 
 /* Existing pages */
 const indexSrc = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
-const salonPage = (s) => ({ file: `${s.slug}.html`, path: `/${s.slug}`, src: `${s.slug}.html`, title: `Pet Glam Spa ${s.name} | Dog & Cat Grooming at ${s.street}, ${s.city.split(',')[0]} FL`,
+const salonPage = (s) => ({ file: `${s.slug}.html`, path: `/${s.slug}`, src: `${s.slug}.html`, title: `Pet Glam Spa ${s.name} | Dog & Cat Grooming, ${s.city.split(',')[0]} FL`,
   desc: `Dog and cat grooming at ${s.street}, ${s.city}. Open Monday to Saturday 9 am to 6 pm and Sunday 9 am to 1 pm. Call ${s.phone} or book online.`,
   image: 'salon/white-poodle-bandana', schema: [org, business(s), crumbs([['Locations', '/#locations'], [s.name, '/' + s.slug]])] });
 const petPage = (pet) => { const list = D.core.filter(x => x.pet === pet), from = Math.min(...list.map(minPrice)); const P = pet === 'dog' ? 'Dog' : 'Cat';
-  return { file: `${pet}-grooming.html`, path: `/${pet}-grooming`, src: `${pet}-grooming.html`, title: `${P} Grooming in Tampa Heights & Largo, FL | From $${from} | Pet Glam Spa`,
+  return { file: `${pet}-grooming.html`, path: `/${pet}-grooming`, src: `${pet}-grooming.html`, title: `${P} Grooming Tampa & Largo FL from $${from} | Pet Glam Spa`,
     desc: `${P} grooming at Pet Glam Spa: Glam Bath, Mini Groom and Full Groom from $${from}. See what’s included, prices by weight and book in Tampa Heights or Largo.`,
     image: pet === 'dog' ? 'john/white-standard-poodle-full' : 'john/scottish-fold-leopard',
     schema: [org, crumbs([['Services & Pricing', '/#services'], [`${P} Grooming`, `/${pet}-grooming`]]),
       { '@type': 'Service', name: `${P} grooming`, serviceType: `${P} grooming`, provider: D.salons.map(s => ({ '@id': `${SITE}/${s.slug}#business` })), areaServed: ['Tampa, FL', 'Largo, FL'],
         offers: list.map(svc => ({ '@type': 'Offer', name: svc.title, priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: minPrice(svc), priceCurrency: 'USD' } })) }] }; };
 
-pages.push({ file: 'index.html', path: '/', src: 'index.html', title: 'Pet Glam Spa | Luxury Dog & Cat Grooming in Tampa Heights & Largo, FL',
-  desc: 'Groomed with love, styled with glam. Luxury dog and cat grooming in Tampa Heights and Largo, FL: full grooms, baths, cat grooming, spa add-ons and creative color. Book online.',
+pages.push({ file: 'index.html', path: '/', src: 'index.html', title: 'Pet Glam Spa | Dog & Cat Grooming in Tampa & Largo, FL',
+  desc: 'Luxury dog and cat grooming in Tampa Heights and Largo, FL: full grooms, baths, cat grooming, spa add-ons and creative color. Book online in minutes.',
   image: 'john/pastel-ears-poodle', imageAlt: 'A freshly groomed white poodle with pastel ears at Pet Glam Spa',
   schema: [org, { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Pet Glam Spa', publisher: { '@id': ORG_ID } }, ...D.salons.map(business), faqs(indexSrc)] });
 D.salons.forEach(s => pages.push(salonPage(s)));
@@ -135,17 +145,17 @@ for (const p of pages) write(p.file, head(fs.readFileSync(path.join(SRC, p.src),
 
 /* New pages from the shell */
 const built = [];
-const careers = { file: 'careers.html', path: '/careers', page: 'careers', title: 'Careers | Pet Groomer, Bather & Front Desk Jobs in Tampa & Largo | Pet Glam Spa',
-  desc: 'Join the Pet Glam Spa team in Tampa Heights or Largo, FL. We are hiring pet groomers, bathers and front desk staff. Apply online and attach your résumé or portfolio.',
+const careers = { file: 'careers.html', path: '/careers', page: 'careers', title: 'Grooming Jobs in Tampa & Largo, FL | Pet Glam Spa Careers',
+  desc: 'Join Pet Glam Spa in Tampa Heights or Largo, FL. We’re hiring pet groomers, bathers and front desk staff. Apply online with your résumé or portfolio.',
   image: 'salon/groomer-with-doodle', imageAlt: 'A Pet Glam Spa groomer with a golden Doodle', schema: [org, crumbs([['Careers', '/careers']]), ...jobs] };
 built.push([careers, fs.readFileSync(path.join(SRC, 'careers.main.html'), 'utf8'), ['careers.js', 'motion.js']]);
 
-const gallery = { file: 'gallery.html', path: '/gallery', page: 'gallery', title: 'Grooming Gallery | Before & After Dog and Cat Grooming | Pet Glam Spa',
+const gallery = { file: 'gallery.html', path: '/gallery', page: 'gallery', title: 'Before & After Dog and Cat Grooming | Pet Glam Spa',
   desc: 'Before and after photos and videos from Pet Glam Spa in Tampa Heights and Largo: poodle and doodle grooms, cat grooming, spa days and creative color.',
   image: 'john/black-poodle-after', imageAlt: 'A black poodle after a full groom at Pet Glam Spa', schema: [org, crumbs([['Grooming Gallery', '/gallery']])] };
 built.push([gallery, fs.readFileSync(path.join(SRC, 'gallery.main.html'), 'utf8'), ['media.js', 'motion.js']]);
 
-const blogIndex = { file: 'blog.html', path: '/blog', page: 'blog', title: 'Pet Grooming Blog | Tips from Pet Glam Spa in Tampa & Largo',
+const blogIndex = { file: 'blog.html', path: '/blog', page: 'blog', title: 'Pet Grooming Blog | Pet Glam Spa Tampa & Largo',
   desc: 'Grooming tips for dogs and cats from the Pet Glam Spa team: matting, doodle care, cat grooming, summer grooming in Tampa and more.',
   image: 'john/apricot-poodle-face', schema: [org, crumbs([['Blog', '/blog']]), { '@type': 'Blog', name: 'Pet Glam Spa Blog', url: SITE + '/blog', publisher: { '@id': ORG_ID },
     blogPost: blog.map(b => ({ '@type': 'BlogPosting', headline: b.title, url: `${SITE}/f/${b.slug}`, datePublished: b.date })) }] };
@@ -154,7 +164,7 @@ built.push([blogIndex, `<section class="page-hero blog-hero" aria-labelledby="pa
 
 blog.forEach((b, i) => {
   const photo = postPhoto(b.slug);
-  const p = { file: `f/${b.slug}.html`, path: `/f/${b.slug}`, page: 'post', type: 'article', title: `${b.title} | Pet Glam Spa Blog`, ogTitle: b.title, desc: b.desc, image: photo,
+  const p = { file: `f/${b.slug}.html`, path: `/f/${b.slug}`, page: 'post', type: 'article', title: b.title.length <= 45 ? `${b.title} | Pet Glam Spa` : b.title, ogTitle: b.title, desc: postDesc(b), image: photo,
     schema: [org, crumbs([['Blog', '/blog'], [b.title, '/f/' + b.slug]]), { '@type': 'BlogPosting', headline: b.title, description: b.desc, datePublished: b.date, dateModified: b.date,
       image: media(photo), author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, mainEntityOfPage: `${SITE}/f/${b.slug}`, wordCount: b.minutes * 220 }] };
   const more = blog.filter(x => x.slug !== b.slug).slice(0, 3);
@@ -166,7 +176,9 @@ blog.forEach((b, i) => {
 </article>
 <section class="page-section"><div class="section-heading"><div><p class="eyebrow">KEEP READING</p><h2>More from<br><em>the blog</em></h2></div><a class="text-link" href="/blog">All posts</a></div><div class="post-grid">${more.map(card).join('')}</div></section>`, ['motion.js']]);
 });
-for (const [p, main, scripts] of built) { write(p.file, head(fromShell(p, main, scripts), p)); pages.push(p); }
+built.push([{ file: '404.html', path: '/404', page: '404', title: 'Page not found | Pet Glam Spa', desc: 'This page moved or no longer exists. Book a groom, see prices or find your salon.', image: 'john/pastel-ears-poodle', noindex: true, schema: [org] },
+  `<section class="page-hero notfound"><div class="page-hero-copy"><p class="crumbs"><a href="/">Home</a></p><h1 id="page-title">This page went <em>for a walk.</em></h1><p class="page-lede">The link may be old or mistyped. Here is where most people are headed:</p><div class="page-actions"><a class="button button-pink" data-book href="${bookUrl(D.salons[0])}" target="_blank" rel="noopener">Book Now</a><a class="button button-outline" href="/#services">Services &amp; Pricing</a><a class="button button-outline" href="/gallery">Grooming Gallery</a><a class="button button-outline" href="/blog">Blog</a></div></div><figure class="page-hero-photo"><img src="/media/john/scottish-fold-leopard-1000.webp" alt="A Scottish Fold cat looking to the side" width="1000" height="1278"></figure></section>`, ['motion.js']]);
+for (const [p, main, scripts] of built) { write(p.file, head(fromShell(p, main, scripts), p).replace('<meta name="theme-color"', p.noindex ? '<meta name="robots" content="noindex">\n<meta name="theme-color"' : '<meta name="theme-color"')); if (!p.noindex) pages.push(p); }
 
 /* ---------- Sitemap and robots ---------- */
 const prio = (p) => p.path === '/' ? '1.0' : /^\/f\//.test(p.path) ? '0.6' : '0.8';

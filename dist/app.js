@@ -61,7 +61,7 @@
       el('extras-grid').innerHTML = list.map(x => {
         const p = x.prices.length === 1 ? x.prices[0] : x.prices[state.weight];
         const label = x.id ? 'Book on Square' : 'Book a groom';
-        return `<article class="extra-item"><div><p class="extra-name">${escape(x.name)}</p><a href="${escape(P.bookUrl(x.id))}" target="_blank" rel="noopener" aria-label="${escape(label)} at ${escape(s.name)}: ${escape(x.name)}">${x.note ? escape(x.note) + ' · ' : ''}${label}</a></div><span class="extra-price">${x.prices.length > 1 ? '<small>From</small>' : ''}${money(p)}</span></article>`;
+        return `<article class="extra-item"><div><p class="extra-name">${escape(x.name)}</p><a href="${escape(P.bookUrl(x.id))}" target="_blank" rel="noopener" aria-label="${x.note ? escape(x.note) + ' · ' : ''}${escape(label)}, ${escape(x.name)} at ${escape(s.name)}">${x.note ? escape(x.note) + ' · ' : ''}${label}</a></div><span class="extra-price">${x.prices.length > 1 ? '<small>From</small>' : ''}${money(p)}</span></article>`;
       }).join('');
     }
     el('extras-note').textContent = state.extra === 'creative' && state.pet === 'dog' ? `Creative grooming starting prices shown for dogs ${data.weights.dog[state.weight].toLowerCase()}. Full-body color packages include the full groom; Color Pop Accents are an add-on. Confirm details with the salon.` : 'Extra service availability and suitability are confirmed by the salon. Ask the team about pairing services and any specific care requirements.';

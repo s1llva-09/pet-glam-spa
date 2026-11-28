@@ -56,7 +56,7 @@
 <div class="reading-progress" aria-hidden="true"><span></span></div>
 <div class="nav-shell">
 <a class="brand-logo" href="/" tabindex="-1" aria-hidden="true">${mark(52)}</a>
-<a class="brand" href="/" aria-label="Pet Glam Spa home"><b class="brand-text">Pet Glam Spa<small>BOUTIQUE · GROOMING · WELLNESS</small></b></a>
+<a class="brand" href="/"><b class="brand-text">Pet Glam Spa<small>BOUTIQUE · GROOMING · WELLNESS</small></b></a>
 <nav id="navigation" class="site-nav" aria-label="Main navigation">
 ${navHtml}
 <div class="nav-book"><p><span>Booking at</span><strong data-salon-name></strong><button type="button" class="change-salon" data-change>Change</button></p><a class="button button-pink" data-book href="${bookUrl()}" ${target}>Book Now</a></div>

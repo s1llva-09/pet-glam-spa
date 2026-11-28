@@ -437,3 +437,8 @@
 }
 .ba-wide .ba-pair{grid-template-columns:1fr}
 .ba-wide .ba-side img{aspect-ratio:2/1}
+/* Accessibility: brand pink a touch deeper so white text on pink and pink text on white pass WCAG AA (4.5:1) */
+:root{--pink:#cc2a8c}
+.ph figcaption{font-size:11.5px}
+.crumbs{font-size:12px}
+.change-salon{min-height:24px}
