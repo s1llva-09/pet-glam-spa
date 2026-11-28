@@ -15,7 +15,7 @@
   /* ---------- Location page ---------- */
   function salonPage(s) {
     const other = data.salons.filter(x => x.id !== s.id);
-    const row = (svc) => `<li><a href="/${svc.pet}-grooming#${svc.need}"><strong>${escape(petName[svc.pet])} ${escape(svc.title)}</strong><span>${escape(svc.time)}</span></a><span class="row-price"><small>From</small>${money(from(svc))}</span><a class="button button-outline" href="${escape(P.bookUrl(svc.id, s))}" ${target}>Book</a></li>`;
+    const row = (svc) => `<li><a href="/${svc.pet}-grooming#${svc.need}"><strong>${escape(petName[svc.pet])} ${escape(svc.title)}</strong><span>${escape(svc.time)}${svc.pet === 'cat' && svc.need === 'full' ? ' · Bath depends on your cat’s tolerance' : ''}</span></a><span class="row-price"><small>From</small>${money(from(svc))}</span><a class="button button-outline" href="${escape(P.bookUrl(svc.id, s))}" ${target}>Book</a></li>`;
     const group = (pet) => `<div class="menu-group"><h3>${petName[pet]} grooming</h3><ul class="menu-rows">${data.core.filter(x => x.pet === pet).sort((a, b) => order.indexOf(a.need) - order.indexOf(b.need)).map(row).join('')}</ul><a class="text-link" href="/${pet}-grooming">What’s included in ${pet} grooming</a></div>`;
     main.innerHTML = `
 <section class="page-hero salon-hero" aria-labelledby="page-title">
@@ -32,6 +32,7 @@
     <div><dt>Address</dt><dd>${escape(s.street)}<br>${escape(s.city)}<br><a class="text-link" href="${escape(P.mapsUrl(s))}" ${target}>Get directions</a></dd></div>
     <div><dt>Hours</dt><dd>${s.hours.map(([d, h]) => `<span class="hours-row"><span>${escape(d)}</span><span>${escape(h)}</span></span>`).join('')}</dd></div>
     <div><dt>Contact</dt><dd><a href="${P.telHref(s.phone)}">${escape(s.phone)}</a><br><a href="mailto:${escape(s.email)}">Email the salon</a></dd></div>
+    <div class="akc"><dt>Safety</dt><dd><strong>AKC S.A.F.E. Salon</strong>Certified by the American Kennel Club in safety, assurance, fundamentals and education.</dd></div>
   </dl>
 </section>
 <section class="page-section" aria-labelledby="menu-title">
@@ -42,9 +43,9 @@
 <section class="page-section split" aria-labelledby="policy-title">
   <div><p class="eyebrow">BEFORE YOU BOOK</p><h2 id="policy-title">Good to<br><em>know.</em></h2></div>
   <ul class="policy-list">
-    <li><strong>$${data.policy.deposit} deposit per service</strong>Paid when you book on Square and applied to your total. A card on file is required.</li>
+    <li><strong>$${data.policy.deposit} deposit per pet</strong>Paid when you book on Square and applied to your total. A card on file is required.</li>
     <li><strong>Cancel or reschedule ${data.policy.cancelHours} hours ahead</strong>Your deposit moves to the new date or is refunded on request. Later cancellations and no-shows keep the deposit.</li>
-    <li><strong>More than one pet?</strong>Add a service for each pet in the same Square booking. Each service has its own deposit.</li>
+    <li><strong>More than one pet?</strong>Add a service for each pet in the same Square booking. The deposit is $${data.policy.deposit} per pet.</li>
   </ul>
 </section>
 ${s.id === 'tampa' ? `<section class="page-section reviews reviews-strip" aria-labelledby="strip-title" data-reviews="strip">
@@ -78,9 +79,15 @@ ${other.map(o => `<section class="other-salon"><p>Closer to ${escape(o.name)}?</
     <p class="page-lede">${pet === 'dog' ? 'From a fresh bath to a full breed-specific cut. Every groom includes nails, ears and a bandana or bow.' : 'Low-stress grooming tailored to your cat’s temperament, coat and comfort level.'}</p>
     <div class="jump" role="navigation" aria-label="${petName[pet]} services">${list.map(s => `<a href="#${s.need}">${escape(s.title)} <small>from ${money(from(s))}</small></a>`).join('')}</div>
   </div>
-  <figure class="page-hero-photo"><img src="${pet === 'dog' ? 'https://img1.wsimg.com/isteam/ip/471c6b57-bf27-4cde-a5f1-ddda68f9030e/blob.png/:/rs=w:900' : 'https://img1.wsimg.com/isteam/ip/471c6b57-bf27-4cde-a5f1-ddda68f9030e/IMG_3256.webp/:/rs=w:900'}" alt="${pet === 'dog' ? 'A black standard poodle with a fresh show-style groom' : 'A cat in a bathtub with a towel wrapped on its head'}" width="900" height="900"></figure>
+  <figure class="page-hero-photo"><img src="/media/${pet === 'dog' ? 'john/white-standard-poodle-full' : 'salon/cat-spa-turban'}-1000.webp" srcset="/media/${pet === 'dog' ? 'john/white-standard-poodle-full' : 'salon/cat-spa-turban'}-560.webp 560w, /media/${pet === 'dog' ? 'john/white-standard-poodle-full' : 'salon/cat-spa-turban'}-1000.webp 1000w" sizes="(max-width: 720px) 92vw, 45vw" alt="${pet === 'dog' ? 'A white standard poodle with a show-style groom at Pet Glam Spa' : 'A cat in a bathtub with a towel wrapped on its head'}" width="1000" height="1000" fetchpriority="high"></figure>
 </section>
 <section class="page-section details">${list.map(card).join('')}</section>
+<section class="page-section results" aria-labelledby="results-title">
+  <div class="section-heading"><div><p class="eyebrow">REAL RESULTS</p><h2 id="results-title">${petName[pet]} grooming<br><em>at Pet Glam Spa.</em></h2></div><a class="text-link" href="/gallery">See the full Grooming Gallery</a></div>
+  ${pet === 'dog' ? '<div class="ba-row" data-media="pairs"></div>' : ''}
+  <div class="photo-row" data-media="photos" data-pet="${pet}" data-limit="${pet === 'dog' ? 8 : 4}" data-sizes="(max-width: 720px) 46vw, 25vw"></div>
+  ${pet === 'dog' ? '<div class="vid-row" data-media="videos"></div>' : ''}
+</section>
 <section class="page-section split" aria-labelledby="extras-title">
   <div><p class="eyebrow">ADD A LITTLE EXTRA</p><h2 id="extras-title">Spa<br><em>extras.</em></h2><p class="pricing-note">Booked at <span data-salon-name></span>. <button type="button" class="change-salon" data-change>Change salon</button></p></div>
   <div class="extras-grid">${extras.map(x => `<article class="extra-item"><div><p class="extra-name">${escape(x.name)}</p><a data-extra-id="${x.id || ''}" href="${escape(P.bookUrl(x.id))}" ${target}>${x.note ? escape(x.note) + ' · ' : ''}${x.id ? 'Book on Square' : 'Book a groom'}</a></div><span class="extra-price">${money(x.prices[0])}</span></article>`).join('')}</div>

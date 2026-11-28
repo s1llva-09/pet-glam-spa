@@ -32,7 +32,7 @@
       group.style.setProperty('--pill-width', selected.offsetWidth + 'px');
       group.classList.add('pill-ready');
     });
-    const tabs = document.querySelector('.extras-tabs'), tab = tabs.querySelector('[aria-pressed="true"]');
+    const tabs = document.querySelector('.extras-tabs'), tab = tabs && tabs.querySelector('[aria-pressed="true"]');
     if (tab && tab.offsetWidth) {
       tabs.style.setProperty('--tab-x', tab.offsetLeft + 'px');
       tabs.style.setProperty('--tab-width', tab.offsetWidth + 'px');
@@ -45,6 +45,7 @@
     if (!enabled()) return;
     const distance = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.transform = 'scaleX(' + Math.max(0, Math.min(1, window.scrollY / Math.max(1, distance))) + ')';
+    if (!hero || !photo || !tag) return;
     if (window.innerWidth > 900) {
       const rect = hero.getBoundingClientRect();
       if (rect.bottom > 0 && rect.top < window.innerHeight) {
@@ -113,6 +114,6 @@
   document.querySelectorAll('.hero-copy .eyebrow,.title-line,.hero-description,.hero-copy>.text-link,.hero-detail').forEach((node, i) => {
     animate(node, [{ opacity: .2, transform: 'translateY(22px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 700, delay: Math.min(i * 65, 350) });
   });
-  animate(photo.querySelector('img'), [{ opacity: .6, transform: 'scale(1.055)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 1150 });
-  animate(tag, [{ opacity: .1, transform: 'translateY(16px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 850, delay: 220 });
+  if (photo) animate(photo.querySelector('img'), [{ opacity: .6, transform: 'scale(1.055)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 1150 });
+  if (tag) animate(tag, [{ opacity: .1, transform: 'translateY(16px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 850, delay: 220 });
 })();

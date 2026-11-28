@@ -43,12 +43,23 @@
   const pin = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   const target = 'target="_blank" rel="noopener"';
 
+  // Main menu: each group's sub-links show as a dropdown on desktop and as a short list in the mobile menu.
+  const groups = [
+    { label: 'Services &amp; Pricing', href: link('#services'), sub: [['Dog Grooming', '/dog-grooming'], ['Cat Grooming', '/cat-grooming'], ['Spa Extras', link('#extras')]] },
+    { label: 'Locations', href: link('#locations'), sub: data.salons.map(s => [escape(s.name), '/' + s.slug]) },
+    { label: 'FAQs', href: link('#faqs'), sub: [] },
+    { label: 'Careers', href: '/careers', sub: [] }
+  ];
+  const navHtml = groups.map(g => `<div class="nav-group${g.sub.length ? ' has-sub' : ''}"><a class="nav-main" href="${g.href}">${g.label}</a>${g.sub.length ? `<div class="nav-sub">${g.sub.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}</div>` : ''}</div>`).join('');
+
   const header = `<header class="site-header">
 <div class="reading-progress" aria-hidden="true"><span></span></div>
 <div class="nav-shell">
-<a class="brand" href="/" aria-label="Pet Glam Spa home">${brand(52)}</a>
+<a class="brand-logo" href="/" tabindex="-1" aria-hidden="true">${mark(52)}</a>
+<a class="brand" href="/" aria-label="Pet Glam Spa home"><b class="brand-text">Pet Glam Spa<small>BOUTIQUE · GROOMING · WELLNESS</small></b></a>
 <nav id="navigation" class="site-nav" aria-label="Main navigation">
-<a href="${link('#services')}">Services &amp; Pricing</a><a href="${link('#locations')}">Locations</a><a href="${link('#faqs')}">FAQs</a>
+${navHtml}
+<div class="nav-book"><p><span>Booking at</span><strong data-salon-name></strong><button type="button" class="change-salon" data-change>Change</button></p><a class="button button-pink" data-book href="${bookUrl()}" ${target}>Book Now</a></div>
 </nav>
 <div class="header-book">
 <p class="book-where">${pin}<span><span class="sr-only">Booking at </span><strong data-salon-name></strong></span><button type="button" class="change-salon" data-change>Change</button></p>
@@ -61,9 +72,9 @@
   const footer = `<footer class="site-footer">
 <div class="footer-top"><a class="brand" href="/">${brand(64)}</a><p>Groomed with love.<br>Styled with glam.</p></div>
 <div class="footer-links">
-<div><p>Services</p><a href="/dog-grooming">Dog Grooming</a><a href="/cat-grooming">Cat Grooming</a><a href="${link('#extras')}">Spa Extras</a></div>
-<div><p>Locations</p>${data.salons.map(s => `<a href="/${s.slug}">${escape(s.name)}</a>`).join('')}</div>
-<div><p>Follow</p><a href="https://www.instagram.com/petglamspa.official/" ${target}>Instagram</a><a href="https://petglamspa.com/" ${target}>Current website</a></div>
+<div><p>Services</p><a href="${link('#services')}">Services &amp; Pricing</a><a href="/dog-grooming">Dog Grooming</a><a href="/cat-grooming">Cat Grooming</a><a href="${link('#extras')}">Spa Extras</a></div>
+<div><p>Locations</p>${data.salons.map(s => `<a href="/${s.slug}">${escape(s.name)}</a>`).join('')}<a href="${link('#faqs')}">FAQs</a></div>
+<div><p>Pet Glam Spa</p><a href="/gallery">Grooming Gallery</a><a href="/blog">Blog</a><a href="/careers">Careers</a><a href="https://www.instagram.com/petglamspa.official/" ${target}>Instagram</a></div>
 </div>
 <div class="footer-bottom"><span>Design demonstration · Service details pending salon approval</span><span>Designed &amp; developed by Código do Zero</span></div>
 </footer>`;
@@ -86,6 +97,8 @@ ${data.salons.map(s => `<button type="button" class="salon-option" data-salon="$
   const put = (name, html) => { const slot = document.querySelector(`[data-layout="${name}"]`); if (slot) slot.outerHTML = html; };
   put('header', header);
   put('footer', footer);
+  // Pages are prerendered with header and footer in place; the bar and sheet are always rebuilt fresh.
+  document.querySelectorAll('#mobile-booking,#salon-sheet').forEach(n => n.remove());
   body.insertAdjacentHTML('beforeend', bar + sheet);
 
   /* ---------- Rendering ---------- */

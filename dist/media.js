@@ -1,0 +1,123 @@
+/* Pet Glam Spa — photos and videos (files live in /media, copied from the GitHub repo at build time) */
+(function () {
+  'use strict';
+  const p = (src, w, h, pet, cap, alt, tags = []) => ({ src, w, h, pet, cap, alt, tags });
+  const photos = [
+    p('john/white-standard-poodle-full', 984, 1600, 'dog', 'Standard Poodle, show-style groom', 'A white standard poodle with a show-style continental groom standing on the grooming table', ['dog']),
+    p('john/merle-poodle-face', 1000, 1333, 'dog', 'Merle Poodle teddy face', 'A merle poodle with a rounded teddy-bear face trim', ['dog']),
+    p('salon/yorkie-bow', 1000, 1452, 'dog', 'Yorkie with a bow', 'A Yorkshire Terrier with a long silky coat and a pink bow', ['dog']),
+    p('salon/pug-spa-cucumbers', 1000, 1248, 'dog', 'Spa day', 'A pug relaxing in a towel with cucumber slices over its eyes', ['dog', 'spa']),
+    p('john/apricot-poodle-face', 1000, 1333, 'dog', 'Toy Poodle round face', 'An apricot toy poodle with a round face and long feathered ears', ['dog']),
+    p('salon/cat-spa-turban', 612, 589, 'cat', 'Kitty Glam Bath', 'A cat in a bathtub with a towel wrapped on its head', ['cat', 'spa']),
+    p('salon/tiger-color-dog', 768, 768, 'dog', 'Color Lounge', 'A dog colored with pet-safe dye in orange and black tiger stripes', ['dog', 'color']),
+    p('john/white-maltipoo-face', 1000, 1333, 'dog', 'Maltipoo puppy cut', 'A white Maltipoo with a fresh round puppy-cut face', ['dog']),
+    p('salon/black-poodle-show', 1000, 1000, 'dog', 'Signature groom', 'A black standard poodle with a sculpted show-style groom', ['dog']),
+    p('salon/grey-cat-tutu', 1000, 1333, 'cat', 'Kitty glam', 'A grey cat wearing a pink tulle collar after grooming', ['cat']),
+    p('john/merle-poodle-full', 1000, 1333, 'dog', 'Merle Poodle full groom', 'A merle poodle sitting tall after a full groom', ['dog']),
+    p('salon/shih-tzu-birthday', 1000, 1333, 'dog', 'Birthday glam', 'A Shih Tzu in a floral bandana posing next to a birthday cake', ['dog']),
+    p('john/white-doodle-face', 1000, 1333, 'dog', 'Doodle teddy face', 'A white Doodle with a rounded teddy face and fluffy ears', ['dog']),
+    p('salon/poodle-pink-throne', 1000, 1764, 'dog', 'Our photo corner', 'A white poodle posing on a pink velvet chair in front of a flower wall', ['dog', 'spa']),
+    p('salon/cat-robe', 612, 408, 'cat', 'After the bath', 'A cat wrapped in a soft blue robe after its bath', ['cat', 'spa']),
+    p('salon/cream-doodle-bandana', 1000, 1284, 'dog', 'Doodle with a bandana', 'A cream Goldendoodle with a teddy trim and a patterned bandana', ['dog']),
+    p('salon/schnauzer-face', 1000, 1333, 'dog', 'Schnauzer trim', 'A grey Miniature Schnauzer with a classic beard and brows trim', ['dog']),
+    p('salon/apricot-teddy-face', 1000, 1237, 'dog', 'Teddy bear face', 'An apricot poodle mix with a round teddy bear face', ['dog']),
+    p('salon/samoyed', 1000, 1400, 'dog', 'Samoyed blowout', 'A fluffy white Samoyed after a bath and full blowout', ['dog']),
+    p('salon/grey-poodle-pompom', 1000, 1356, 'dog', 'Poodle pom-poms', 'A grey poodle with a scissored pom-pom tail and topknot', ['dog']),
+    p('salon/black-cocker-spaniel', 1000, 1333, 'dog', 'Cocker Spaniel', 'A black Cocker Spaniel with a smooth feathered coat', ['dog']),
+    p('salon/white-maltese', 1000, 1303, 'dog', 'Maltese trim', 'A small white Maltese with a neat puppy trim', ['dog']),
+    p('salon/chocolate-poodle', 1000, 1231, 'dog', 'Chocolate Poodle', 'A chocolate poodle with a bandana after a full groom', ['dog']),
+    p('salon/black-tan-puppy', 1000, 1333, 'dog', 'First groom', 'A black and tan puppy after its first grooming visit', ['dog']),
+    p('salon/white-poodle-bandana', 1000, 1135, 'dog', 'Poodle with a bandana', 'A white poodle with a round face trim and an orange bandana', ['dog']),
+    p('john/black-poodle-after-2', 1000, 1333, 'dog', 'Black Poodle teddy face', 'A black poodle with a sculpted round teddy face', ['dog']),
+    p('salon/groomer-with-doodle', 1000, 1778, 'dog', 'Our team', 'A Pet Glam Spa groomer hugging a fluffy golden Doodle', ['dog', 'team'])
+  ];
+  const beforeAfter = [
+    { name: 'Black Poodle', service: 'Full Groom', note: 'Overgrown curls shaped into a round teddy face',
+      before: p('john/black-poodle-before', 1000, 1333, 'dog', 'Before', 'A black poodle with an overgrown, curly face before grooming'),
+      after: p('john/black-poodle-after', 1000, 1333, 'dog', 'After', 'The same black poodle after grooming, with a sculpted round teddy face') }
+  ];
+  const videos = [
+    { src: 'video/scissor-face.mp4', poster: 'video/scissor-face.jpg', w: 464, h: 832, cap: 'Scissor finish, in slow motion', alt: 'A groomer scissoring a white poodle’s face in slow motion' },
+    { src: 'video/scissor-bichon.mp4', poster: 'video/scissor-bichon.jpg', w: 540, h: 960, cap: 'Hand-scissored teddy face', alt: 'A groomer hand-scissoring a fluffy white dog’s teddy face' }
+  ];
+
+  const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const img = (x, sizes = '(max-width: 720px) 50vw, 25vw', eager = false) =>
+    `<img src="/media/${x.src}-560.webp" srcset="/media/${x.src}-560.webp 560w, /media/${x.src}-1000.webp ${Math.min(1000, x.w)}w" sizes="${sizes}" width="${x.w}" height="${x.h}" alt="${esc(x.alt)}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
+  const photo = (x, sizes) => `<figure class="ph" data-tags="${x.tags.join(' ')}"><a href="/media/${x.src}-1000.webp" data-lightbox>${img(x, sizes)}</a><figcaption>${esc(x.cap)}</figcaption></figure>`;
+  const pair = (b) => `<figure class="ba"><div class="ba-pair">
+<div class="ba-side">${img(b.before, '(max-width: 720px) 46vw, 300px')}<span class="ba-tag">Before</span></div>
+<div class="ba-side">${img(b.after, '(max-width: 720px) 46vw, 300px')}<span class="ba-tag ba-tag-after">After</span></div>
+</div><figcaption><strong>${esc(b.name)}</strong><span>${esc(b.service)} · ${esc(b.note)}</span></figcaption></figure>`;
+  const video = (v) => `<figure class="vid"><video muted loop playsinline preload="none" poster="/media/${v.poster}" width="${v.w}" height="${v.h}" aria-label="${esc(v.alt)}"><source src="/media/${v.src}" type="video/mp4"></video><button type="button" class="vid-toggle" aria-label="Pause video"><span></span></button><figcaption>${esc(v.cap)}</figcaption></figure>`;
+
+  /* Fill every [data-media] slot: data-media="photos|pairs|videos", data-pet, data-tag, data-limit */
+  function fill(root = document) {
+    root.querySelectorAll('[data-media]').forEach(slot => {
+      const kind = slot.dataset.media, skip = Number(slot.dataset.skip) || 0, limit = skip + (Number(slot.dataset.limit) || Infinity);
+      let html = '';
+      if (kind === 'pairs') html = beforeAfter.slice(skip, limit).map(pair).join('');
+      if (kind === 'videos') html = videos.slice(skip, limit).map(video).join('');
+      if (kind === 'photos') {
+        const list = photos.filter(x => (!slot.dataset.pet || x.pet === slot.dataset.pet) && (!slot.dataset.tag || x.tags.includes(slot.dataset.tag)));
+        html = list.slice(skip, limit).map(x => photo(x, slot.dataset.sizes)).join('');
+      }
+      slot.innerHTML = html;
+    });
+  }
+
+  /* Videos: play while on screen (muted), pause off screen; respect reduced motion */
+  function wireVideos() {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const vids = [...document.querySelectorAll('.vid video')];
+    const setBtn = (v) => { const b = v.parentElement.querySelector('.vid-toggle'); b.classList.toggle('is-paused', v.paused); b.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); };
+    vids.forEach(v => {
+      v.dataset.user = still ? 'paused' : '';
+      v.addEventListener('play', () => setBtn(v)); v.addEventListener('pause', () => setBtn(v));
+      v.parentElement.querySelector('.vid-toggle').addEventListener('click', () => {
+        if (v.paused) { v.dataset.user = ''; v.play().catch(() => {}); } else { v.dataset.user = 'paused'; v.pause(); }
+      });
+      setBtn(v);
+    });
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting && !v.dataset.user) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause();
+    }), { threshold: 0.35 });
+    vids.forEach(v => io.observe(v));
+  }
+
+  /* Lightbox for gallery photos */
+  function wireLightbox() {
+    let box = null;
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-lightbox]');
+      if (!a) return;
+      e.preventDefault();
+      if (!box) {
+        document.body.insertAdjacentHTML('beforeend', '<dialog class="lightbox" aria-label="Photo"><form method="dialog"><button class="lightbox-close" aria-label="Close">×</button></form><img alt=""><p></p></dialog>');
+        box = document.querySelector('.lightbox');
+        box.addEventListener('click', (ev) => { if (ev.target === box) box.close(); });
+      }
+      const im = a.querySelector('img');
+      box.querySelector('img').src = a.href; box.querySelector('img').alt = im.alt;
+      box.querySelector('p').textContent = a.parentElement.querySelector('figcaption')?.textContent || '';
+      box.showModal();
+    });
+  }
+
+  /* Gallery page filter chips */
+  function wireFilters() {
+    document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
+      const tag = b.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll('.ph[data-tags]').forEach(f => { f.hidden = tag !== 'all' && !f.dataset.tags.split(' ').includes(tag); });
+    }));
+  }
+
+  window.PetGlamMedia = { photos, beforeAfter, videos, fill };
+  fill();
+  wireVideos();
+  wireLightbox();
+  wireFilters();
+})();

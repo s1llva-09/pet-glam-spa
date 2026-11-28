@@ -1,5 +1,5 @@
 import http.server, os, sys, json
-ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'dist')
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','dist')
 MODE=sys.argv[1] if len(sys.argv)>1 else 'fallback'
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k): super().__init__(*a,directory=ROOT,**k)

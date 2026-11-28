@@ -48,7 +48,7 @@
   }
   function renderComparison(list) {
     const labels = state.pet === 'dog' ? ['Bath, brush & blow dry','Nails & ears','Face & paw tidy-up','Full-body haircut'] : ['Nails & ears','De-shedding treatment','Bath & blow dry','Haircut or trim'];
-    const yes = icon('check') + '<span class="sr-only">Included</span>', no = icon('minus') + '<span class="sr-only">Not included</span>', maybe = '<span class="maybe">If comfortable</span>';
+    const yes = icon('check') + '<span class="sr-only">Included</span>', no = icon('minus') + '<span class="sr-only">Not included</span>', maybe = '<span class="maybe">Depends on tolerance</span>';
     const values = state.pet === 'dog' ? [[1,1,1],[1,1,1],[0,1,1],[0,0,1]] : [[1,1,1],[0,1,0],[1,1,2],[0,0,1]];
     el('comparison').innerHTML = `<table><caption class="sr-only">${state.pet === 'cat' ? 'Cat' : 'Dog'} grooming service comparison</caption><thead><tr><th scope="col">What’s included</th>${list.map(s => `<th scope="col">${escape(s.title)}</th>`).join('')}</tr></thead><tbody>${labels.map((l,i) => `<tr><th scope="row">${l}</th>${values[i].map(v => `<td>${v === 2 ? maybe : v ? yes : no}</td>`).join('')}</tr>`).join('')}<tr><th scope="row">Starting price</th>${list.map(s => `<td>${money(price(s))}</td>`).join('')}</tr></tbody></table>`;
   }

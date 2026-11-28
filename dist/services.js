@@ -18,7 +18,7 @@
   ];
 
   // Same policy on both Square locations
-  const policy = { deposit: 30, cancelHours: 24 };
+  const policy = { deposit: 30, cancelHours: 24 }; // $30 per pet
 
   // Prices follow the weight list order for each pet.
   const weights = {
@@ -39,9 +39,9 @@
       includes: ['Bath & blow dry', 'Ear cleaning & anal gland expression', 'Nail trim', 'Pet-safe cologne & a bandana or bow'], excludes: 'No haircut or trimming' },
 
     { pet: 'cat', need: 'full', title: 'Full Groom', official: 'Kitty Glam Signature Groom', prices: [125, 130, 140], id: 'Z22TKKXEBLU7XFQFS7AJFV4G', time: '1 hr 30 min',
-      features: ['Full, partial trim or lion cut', 'Mat removal', 'Nails & ear cleaning', 'Bath only if your cat is comfortable'],
+      features: ['Full, partial trim or lion cut', 'Mat removal', 'Nails & ear cleaning', 'Bath depends on your cat’s tolerance'],
       includes: ['Full-body trim, partial trim or lion cut', 'Sanitary trim & mat removal', 'Nail trim & ear cleaning'],
-      note: 'A dry or wet bath is offered only if your cat is comfortable. Every groom is adjusted to your cat’s temperament and tolerance.' },
+      note: 'At both salons, Tampa Heights and Largo, the bath depends on your cat’s tolerance: a dry or wet bath is given only if your cat is comfortable. Every groom is adjusted to your cat’s temperament.' },
     { pet: 'cat', need: 'mini', title: 'Mini Groom', official: 'Kitty Glamour Package', prices: [95, 105, 115], id: 'M77BGE6MU5BFDDKYGU3XILNV', time: '1 hr',
       features: ['Cat-safe bath & blow dry', 'De-shedding treatment', 'Nails, ears & sanitary trim', 'No haircut'],
       includes: ['De-shedding treatment', 'Cat-safe bath & blow dry', 'Full brush out & sanitary trim', 'Nail trim & ear cleaning', 'A bandana or bow'], excludes: 'Haircut not included' },
