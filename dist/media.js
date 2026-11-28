@@ -3,6 +3,24 @@
   'use strict';
   const p = (src, w, h, pet, cap, alt, tags = []) => ({ src, w, h, pet, cap, alt, tags });
   const photos = [
+    // John's newest photos first
+    p('john/pastel-ears-poodle', 1000, 1285, 'dog', 'Pastel color ears', 'A white poodle with pastel pink and blue dyed ears and a floral bandana', ['dog', 'color']),
+    p('john/scottish-fold-leopard', 1000, 1280, 'cat', 'Lion cut with leopard color', 'A Scottish Fold cat with a lion cut, leopard-print color on its body and an orange bow, on a pink chair', ['cat', 'color']),
+    p('john/red-toy-poodle-face', 864, 1184, 'dog', 'Red Toy Poodle teddy face', 'A red toy poodle with a round teddy-bear face and long ears', ['dog']),
+    p('john/princess-poodle-window', 1000, 1431, 'dog', 'Pet Glam princess', 'A cream poodle in a pink bandana posing on a pink chair by the salon window', ['dog', 'spa']),
+    p('john/grey-doodle-face', 864, 1184, 'dog', 'Grey Doodle round face', 'A grey Doodle with a sculpted round face and muzzle', ['dog']),
+    p('john/white-pomeranian-halloween', 1000, 1333, 'dog', 'Pomeranian glam', 'A white Pomeranian with rhinestones and a purple tulle collar', ['dog', 'color']),
+    p('john/bath-time-duck', 1000, 1333, 'dog', 'Bath time', 'A groomer bathing a smiling black dog with a rubber duck on its head under a “You look Guau Guau!” neon sign', ['dog', 'spa', 'team']),
+    p('john/tabby-cat-flowers', 900, 1599, 'cat', 'Kitty with a flower collar', 'A tabby cat with a crochet flower collar and a gem on its ear', ['cat']),
+    p('john/doodle-pigtails', 1000, 1103, 'dog', 'Doodle pigtails', 'A Doodle with a round face and ears tied into pigtails', ['dog', 'color']),
+    p('john/bichon-big-ears', 864, 1184, 'dog', 'Bichon round head', 'A white Bichon-style groom with a round head and full ears', ['dog']),
+    p('john/sheltie-groom', 1000, 1333, 'dog', 'Sheltie tidy groom', 'A Shetland Sheepdog standing on the table after a neat tidy groom', ['dog']),
+    p('john/grey-cat-pink-tulle', 1000, 1333, 'cat', 'Kitty glam', 'A grey cat with a pink tulle collar and a rhinestone on its forehead', ['cat']),
+    p('john/red-toy-poodle-face-2', 864, 1184, 'dog', 'Toy Poodle teddy face', 'A red toy poodle with a teddy face and feathered ears', ['dog']),
+    p('john/pomeranian-pink-chair', 1000, 1333, 'dog', 'Pom on the pink chair', 'A black Pomeranian on a pink velvet shell chair next to a gingerbread pillow', ['dog', 'spa']),
+    p('john/schnauzer-puppy', 1000, 1333, 'dog', 'Schnauzer puppy', 'A Miniature Schnauzer puppy with a fluffy white beard', ['dog']),
+    p('john/cream-bichon-face', 864, 1184, 'dog', 'Bichon face', 'A cream and white Bichon-style dog with a sculpted round face', ['dog']),
+    p('john/team-pug-harness', 1000, 1333, 'dog', 'Our team', 'Two Pet Glam Spa team members helping a pug into its harness', ['dog', 'team']),
     p('john/white-standard-poodle-full', 984, 1600, 'dog', 'Standard Poodle, show-style groom', 'A white standard poodle with a show-style continental groom standing on the grooming table', ['dog']),
     p('john/merle-poodle-face', 1000, 1333, 'dog', 'Merle Poodle teddy face', 'A merle poodle with a rounded teddy-bear face trim', ['dog']),
     p('salon/yorkie-bow', 1000, 1452, 'dog', 'Yorkie with a bow', 'A Yorkshire Terrier with a long silky coat and a pink bow', ['dog']),
@@ -34,7 +52,10 @@
   const beforeAfter = [
     { name: 'Black Poodle', service: 'Full Groom', note: 'Overgrown curls shaped into a round teddy face',
       before: p('john/black-poodle-before', 1000, 1333, 'dog', 'Before', 'A black poodle with an overgrown, curly face before grooming'),
-      after: p('john/black-poodle-after', 1000, 1333, 'dog', 'After', 'The same black poodle after grooming, with a sculpted round teddy face') }
+      after: p('john/black-poodle-after', 1000, 1333, 'dog', 'After', 'The same black poodle after grooming, with a sculpted round teddy face') },
+    { name: 'Teeth Cleaning', service: 'Non-Anesthesia Teeth Cleaning', note: 'Tartar and stains removed, no anesthesia', wide: true,
+      before: p('john/teeth-before', 1000, 500, 'dog', 'Before', 'A dog’s canine tooth with yellow tartar before teeth cleaning'),
+      after: p('john/teeth-after', 1000, 500, 'dog', 'After', 'The same tooth clean and white after non-anesthesia teeth cleaning') }
   ];
   const videos = [
     { src: 'video/scissor-face.mp4', poster: 'video/scissor-face.jpg', w: 464, h: 832, cap: 'Scissor finish, in slow motion', alt: 'A groomer scissoring a white poodle’s face in slow motion' },
@@ -45,7 +66,7 @@
   const img = (x, sizes = '(max-width: 720px) 50vw, 25vw', eager = false) =>
     `<img src="/media/${x.src}-560.webp" srcset="/media/${x.src}-560.webp 560w, /media/${x.src}-1000.webp ${Math.min(1000, x.w)}w" sizes="${sizes}" width="${x.w}" height="${x.h}" alt="${esc(x.alt)}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
   const photo = (x, sizes) => `<figure class="ph" data-tags="${x.tags.join(' ')}"><a href="/media/${x.src}-1000.webp" data-lightbox>${img(x, sizes)}</a><figcaption>${esc(x.cap)}</figcaption></figure>`;
-  const pair = (b) => `<figure class="ba"><div class="ba-pair">
+  const pair = (b) => `<figure class="ba${b.wide ? ' ba-wide' : ''}"><div class="ba-pair">
 <div class="ba-side">${img(b.before, '(max-width: 720px) 46vw, 300px')}<span class="ba-tag">Before</span></div>
 <div class="ba-side">${img(b.after, '(max-width: 720px) 46vw, 300px')}<span class="ba-tag ba-tag-after">After</span></div>
 </div><figcaption><strong>${esc(b.name)}</strong><span>${esc(b.service)} · ${esc(b.note)}</span></figcaption></figure>`;

@@ -40,7 +40,7 @@ function business(s) {
   return {
     '@type': 'LocalBusiness', '@id': `${SITE}/${s.slug}#business`, name: `Pet Glam Spa ${s.name}`, url: `${SITE}/${s.slug}`,
     description: `Luxury dog and cat grooming in ${s.name}: full grooms, baths, cat grooming, spa add-ons and creative color.`,
-    image: [media('salon/white-poodle-bandana'), media('john/white-standard-poodle-full'), media('salon/pug-spa-cucumbers')],
+    image: [media('john/pastel-ears-poodle'), media('john/bath-time-duck'), media('john/princess-poodle-window')],
     logo: SITE + '/media/icons/apple-touch-icon.png', telephone: '+1-' + s.phone.replace(/\D/g, '').replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3'), email: s.email,
     priceRange: '$45–$470', currenciesAccepted: 'USD', parentOrganization: { '@id': ORG_ID },
     address: { '@type': 'PostalAddress', streetAddress: s.street, addressLocality: city, addressRegion: region, postalCode: zip, addressCountry: 'US' },
@@ -120,14 +120,14 @@ const salonPage = (s) => ({ file: `${s.slug}.html`, path: `/${s.slug}`, src: `${
 const petPage = (pet) => { const list = D.core.filter(x => x.pet === pet), from = Math.min(...list.map(minPrice)); const P = pet === 'dog' ? 'Dog' : 'Cat';
   return { file: `${pet}-grooming.html`, path: `/${pet}-grooming`, src: `${pet}-grooming.html`, title: `${P} Grooming in Tampa Heights & Largo, FL | From $${from} | Pet Glam Spa`,
     desc: `${P} grooming at Pet Glam Spa: Glam Bath, Mini Groom and Full Groom from $${from}. See what’s included, prices by weight and book in Tampa Heights or Largo.`,
-    image: pet === 'dog' ? 'john/white-standard-poodle-full' : 'salon/cat-spa-turban',
+    image: pet === 'dog' ? 'john/white-standard-poodle-full' : 'john/scottish-fold-leopard',
     schema: [org, crumbs([['Services & Pricing', '/#services'], [`${P} Grooming`, `/${pet}-grooming`]]),
       { '@type': 'Service', name: `${P} grooming`, serviceType: `${P} grooming`, provider: D.salons.map(s => ({ '@id': `${SITE}/${s.slug}#business` })), areaServed: ['Tampa, FL', 'Largo, FL'],
         offers: list.map(svc => ({ '@type': 'Offer', name: svc.title, priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: minPrice(svc), priceCurrency: 'USD' } })) }] }; };
 
 pages.push({ file: 'index.html', path: '/', src: 'index.html', title: 'Pet Glam Spa | Luxury Dog & Cat Grooming in Tampa Heights & Largo, FL',
   desc: 'Groomed with love, styled with glam. Luxury dog and cat grooming in Tampa Heights and Largo, FL: full grooms, baths, cat grooming, spa add-ons and creative color. Book online.',
-  image: 'salon/white-poodle-bandana', imageAlt: 'A freshly groomed white poodle at Pet Glam Spa',
+  image: 'john/pastel-ears-poodle', imageAlt: 'A freshly groomed white poodle with pastel ears at Pet Glam Spa',
   schema: [org, { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Pet Glam Spa', publisher: { '@id': ORG_ID } }, ...D.salons.map(business), faqs(indexSrc)] });
 D.salons.forEach(s => pages.push(salonPage(s)));
 pages.push(petPage('dog'), petPage('cat'));

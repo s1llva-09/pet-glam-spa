@@ -435,3 +435,5 @@
   .post-body{font-size:17px}
   .post-cta{padding:20px}
 }
+.ba-wide .ba-pair{grid-template-columns:1fr}
+.ba-wide .ba-side img{aspect-ratio:2/1}
