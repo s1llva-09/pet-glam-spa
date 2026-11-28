@@ -1,0 +1,22 @@
+# Saves the text of every blog post on petglamspa.com into the "originals" branch (blog/blog.json).
+name: Mirror GoDaddy blog
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mirror-blog.yml', 'scripts/scrape-blog.js']
+permissions:
+  contents: write
+jobs:
+  blog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: OUT=/tmp/blog.json node scripts/scrape-blog.js
+      - run: |
+          git fetch origin originals && git checkout originals
+          mkdir -p blog && cp /tmp/blog.json blog/blog.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blog && (git diff --cached --quiet || (git commit -m "Mirror blog posts from petglamspa.com" && git push origin originals))
