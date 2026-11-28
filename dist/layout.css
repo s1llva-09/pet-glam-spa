@@ -445,3 +445,54 @@
 .book-card-open{opacity:1}
 .card-number{color:#74626c}
 .salon-facts dd a{display:inline-block;padding:4px 0}
+
+/* ---------- Hero video ---------- */
+.hero-photo video{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%;background:#2a1020}
+.hero-vid-toggle{z-index:3;right:30px;bottom:30px}
+
+/* ---------- The Pet Glam standard (deep plum band) ---------- */
+.standard{background:#2a0b1c;color:#f6e9f0;padding:86px max(28px,calc((100vw - 1184px)/2));display:grid;grid-template-columns:.8fr 1.6fr;gap:56px;align-items:start}
+.standard .eyebrow{color:#f39ccf}
+.standard h2{color:#fff;margin:0}
+.standard h2 em{color:#f6a8d6}
+.standard-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0;counter-reset:std;border-top:1px solid #ffffff24}
+.standard-list li{padding:26px 26px 26px 0;border-bottom:1px solid #ffffff24}
+.standard-list li:nth-child(odd){border-right:1px solid #ffffff24}
+.standard-list li:nth-child(even){padding-left:26px}
+.standard-list h3{font-size:25px;line-height:1.2;margin:0 0 10px;color:#fff}
+.standard-list p{margin:0;font-size:13.5px;line-height:1.7;color:#dcc7d3}
+
+/* ---------- Follow the glam ---------- */
+.social{padding:86px max(28px,calc((100vw - 1184px)/2));display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;align-items:end}
+.social-head h2{margin:0 0 18px}
+.social-handle{font:400 clamp(26px,3vw,38px)/1.1 Georgia,serif;letter-spacing:-.03em;color:var(--pink-dark);border-bottom:1px solid currentColor}
+.social-handle:hover{color:var(--ink)}
+.social-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.social-list a{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;transition:border-color .2s,transform .2s,background .2s}
+.social-list a:hover{border-color:var(--pink);background:var(--blush);transform:translateY(-2px)}
+.social-list span{display:grid;font-size:12px;color:var(--muted)}
+.social-list strong{font:400 19px/1.25 Georgia,serif;color:var(--ink);letter-spacing:-.02em}
+.soc-icon{width:26px;height:26px;flex:0 0 26px;color:var(--pink)}
+.social-strip{grid-column:1/-1;display:block}
+.social-strip>div{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.social-strip .ph{border-radius:10px}
+.social-strip .ph figcaption{display:none}
+.social-strip .ph img{aspect-ratio:1}
+.footer-social{display:flex;gap:10px;margin-top:18px}
+.footer-social a{display:grid;place-items:center;width:40px;height:40px;border:1px solid #ffffff30;border-radius:50%;color:#fff;transition:background .2s,border-color .2s}
+.footer-social a:hover{background:var(--pink);border-color:var(--pink)}
+.footer-social .soc-icon{width:18px;height:18px;flex-basis:18px;color:currentColor}
+@media(max-width:900px){
+  .standard{grid-template-columns:1fr;gap:28px;padding:60px 20px}
+  .social{grid-template-columns:1fr;padding:60px 20px}
+}
+@media(max-width:620px){
+  .standard-list{grid-template-columns:1fr}
+  .standard-list li,.standard-list li:nth-child(even){padding:22px 0;border-right:0}
+  .social-list{grid-template-columns:1fr 1fr;gap:8px}
+  .social-list a{padding:13px 12px;gap:10px}
+  .social-list strong{font-size:17px}
+  .social-list span{font-size:11px;word-break:break-word}
+  .social-strip>div{grid-template-columns:repeat(3,1fr)}
+  .social-strip .ph:nth-child(n+4){display:none}
+}

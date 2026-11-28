@@ -137,6 +137,15 @@
     }));
   }
 
+  /* Hero video: muted autoplay loop, with a pause button; stays on its poster for reduced motion */
+  document.querySelectorAll('.hero-video').forEach(v => {
+    const btn = v.parentElement.querySelector('.hero-vid-toggle');
+    const sync = () => { btn.classList.toggle('is-paused', v.paused); btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+    v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+    btn.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
+  });
+
   window.PetGlamMedia = { photos, beforeAfter, videos, fill };
   fill();
   wireVideos();

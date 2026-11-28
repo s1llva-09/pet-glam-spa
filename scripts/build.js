@@ -30,7 +30,7 @@ const minPrice = (svc) => Math.min(...svc.prices);
 const ORG_ID = SITE + '/#organization';
 const org = {
   '@type': 'Organization', '@id': ORG_ID, name: 'Pet Glam Spa', url: SITE + '/', logo: SITE + '/media/icons/apple-touch-icon.png',
-  slogan: 'Groomed with Love, Styled with Glam.', sameAs: ['https://www.instagram.com/petglamspa.official/'],
+  slogan: 'Groomed with Love, Styled with Glam.', sameAs: ['https://www.instagram.com/petglamspa.official/', 'https://www.facebook.com/profile.php?id=61573016331979', 'https://x.com/petglamspa', 'https://www.linkedin.com/company/pet-glam-spa/'],
   hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'AKC S.A.F.E. Salon', credentialCategory: 'certification',
     recognizedBy: { '@type': 'Organization', name: 'American Kennel Club', url: 'https://www.akc.org/' } },
   department: D.salons.map(s => ({ '@id': `${SITE}/${s.slug}#business` }))

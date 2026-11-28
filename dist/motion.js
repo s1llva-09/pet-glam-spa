@@ -114,6 +114,6 @@
   document.querySelectorAll('.hero-copy .eyebrow,.title-line,.hero-description,.hero-copy>.text-link,.hero-detail').forEach((node, i) => {
     animate(node, [{ opacity: .2, transform: 'translateY(22px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 700, delay: Math.min(i * 65, 350) });
   });
-  if (photo) animate(photo.querySelector('img'), [{ opacity: .6, transform: 'scale(1.055)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 1150 });
+  if (photo) animate(photo.querySelector('img, video'), [{ opacity: .6, transform: 'scale(1.055)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 1150 });
   if (tag) animate(tag, [{ opacity: .1, transform: 'translateY(16px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 850, delay: 220 });
 })();
