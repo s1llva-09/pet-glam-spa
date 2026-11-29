@@ -541,3 +541,28 @@
 .careers-hero .page-hero-photo img{object-position:center 72%}
 .careers-hero{align-items:center}.careers-hero .page-hero-photo img{max-height:620px;width:100%;object-fit:cover}
 @media(max-width:900px){.careers-hero .page-hero-photo{order:2}.careers-hero .page-hero-photo img{max-height:380px}}
+
+/* ---------- Full logo: a pink sign hanging from the black header ---------- */
+.brand-badge{grid-column:2;grid-row:1;justify-self:center;align-self:start;position:relative;z-index:6;display:block;width:156px;margin:0 0 -82px;border-radius:0 0 22px 22px;overflow:hidden;background:#ffadb3;box-shadow:0 18px 36px #2a0b1c40,0 0 0 1px #00000012;transition:width .4s cubic-bezier(.2,.7,.2,1),margin .4s cubic-bezier(.2,.7,.2,1),border-radius .4s}
+.brand-badge img{display:block;width:100%;height:auto}
+.brand-badge:hover{box-shadow:0 22px 44px #2a0b1c55}
+.brand-badge:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.site-header.is-scrolled .brand-badge,.menu-open .brand-badge{width:76px;margin:6px 0;border-radius:12px;box-shadow:none}
+.footer-logo{display:block!important;width:190px}
+.footer-logo-img{display:block;width:100%;height:auto;border-radius:20px}
+@media(max-width:1179px){
+  .brand-badge{width:128px;margin-bottom:-64px}
+}
+@media(max-width:720px){
+  .brand-badge{width:104px;margin-bottom:-36px;border-radius:0 0 16px 16px}
+  .site-header.is-scrolled .brand-badge,.menu-open .brand-badge{width:62px;margin:7px 0;border-radius:10px}
+}
+@media(prefers-reduced-motion:reduce){.brand-badge{transition:none}}
+.brand-badge{margin-top:-15px;transform-origin:50% 0;animation:badge-drop 1.5s cubic-bezier(.3,.7,.3,1) .15s backwards}
+.brand-badge{transition:width .4s cubic-bezier(.2,.7,.2,1),margin .4s cubic-bezier(.2,.7,.2,1),border-radius .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.brand-badge:hover{transform:rotate(-1.5deg)}
+.site-header.is-scrolled .brand-badge,.menu-open .brand-badge{animation:none}
+@keyframes badge-drop{0%{transform:translateY(-40px);opacity:0}38%{transform:translateY(0) rotate(4deg)}58%{transform:rotate(-2.6deg)}76%{transform:rotate(1.2deg)}90%{transform:rotate(-.4deg)}100%{transform:none}}
+@media(max-width:720px){.brand-badge{margin-top:-14px}}
+@media(prefers-reduced-motion:reduce){.brand-badge{animation:none}.brand-badge:hover{transform:none}}
+@media(max-width:720px){main#main,body>main{padding-top:16px}}

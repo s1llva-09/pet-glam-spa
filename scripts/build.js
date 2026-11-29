@@ -126,7 +126,7 @@ function write(file, html) { const f = path.join(OUT, file); fs.mkdirSync(path.d
 const indexSrc = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
 const salonPage = (s) => ({ file: `${s.slug}.html`, path: `/${s.slug}`, src: `${s.slug}.html`, title: `Pet Glam Spa ${s.name} | Dog & Cat Grooming, ${s.city.split(',')[0]} FL`,
   desc: `Dog and cat grooming at ${s.street}, ${s.city}. Open Monday to Saturday 9 am to 6 pm and Sunday 9 am to 1 pm. Call ${s.phone} or book online.`,
-  image: 'salon/white-poodle-bandana', schema: [org, business(s), crumbs([['Locations', '/#locations'], [s.name, '/' + s.slug]])] });
+  image: 'brand/logo', schema: [org, business(s), crumbs([['Locations', '/#locations'], [s.name, '/' + s.slug]])] });
 const petPage = (pet) => { const list = D.core.filter(x => x.pet === pet), from = Math.min(...list.map(minPrice)); const P = pet === 'dog' ? 'Dog' : 'Cat';
   return { file: `${pet}-grooming.html`, path: `/${pet}-grooming`, src: `${pet}-grooming.html`, title: `${P} Grooming Tampa & Largo FL from $${from} | Pet Glam Spa`,
     desc: `${P} grooming at Pet Glam Spa: Glam Bath, Mini Groom and Full Groom from $${from}. See what’s included, prices by weight and book in Tampa Heights or Largo.`,
