@@ -542,3 +542,39 @@
 .careers-hero{align-items:center}.careers-hero .page-hero-photo img{max-height:620px;width:100%;object-fit:cover}
 @media(max-width:900px){.careers-hero .page-hero-photo{order:2}.careers-hero .page-hero-photo img{max-height:380px}}
 
+
+/* ---------- Hero: services button under the booking cards ---------- */
+.hero-services{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;max-width:520px;margin-top:12px;padding:14px 16px 14px 18px;border:1.5px solid var(--pink);border-radius:12px;background:#fff;color:var(--ink);transition:background .2s ease,transform .25s var(--ease-spa,ease)}
+.hero-services:hover{background:var(--blush);transform:translateY(-2px)}
+.hs-text{display:flex;flex-direction:column;gap:2px}
+.hs-text strong{font:400 20px/1.15 Georgia,serif;letter-spacing:-.03em;color:var(--pink-dark)}
+.hs-text span{font-size:11px;color:var(--muted)}
+.hs-arrow{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff}
+.hero-services:hover .hs-arrow svg{animation:hs-nudge .9s ease-in-out infinite}
+@keyframes hs-nudge{50%{transform:translateY(3px)}}
+
+/* ---------- Coat surcharge: a card you can't miss ---------- */
+.coat-row{display:block;margin:18px 0 30px;font-size:inherit}
+.coat-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:16px 18px;border:1.5px dashed var(--pink);border-radius:12px;background:var(--blush);cursor:pointer;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.coat-card:hover{box-shadow:0 8px 24px #d62f941f}
+.coat-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.coat-card:has(.coat-input:focus-visible){outline:3px solid var(--pink);outline-offset:4px}
+.coat-card .switch{display:block;position:relative;width:46px;height:27px;border-radius:999px;background:#e3d3dc;transition:background .2s ease}
+.coat-card .switch::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #3114233a;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.coat-text strong{display:block;font-size:15px;font-weight:700;line-height:1.35;color:var(--ink)}
+.coat-card .coat-note{display:block;margin:4px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.coat-badge{font:400 24px/1 Georgia,serif;letter-spacing:-.04em;color:var(--pink-dark);background:#fff;border:1px solid #f0c6de;border-radius:999px;padding:9px 14px;white-space:nowrap;transition:background .2s ease,color .2s ease}
+.coat-card:has(.coat-input:checked){border-style:solid;background:#fbe4f1}
+.coat-card:has(.coat-input:checked) .switch{background:var(--pink)}
+.coat-card:has(.coat-input:checked) .switch::after{transform:translateX(19px)}
+.coat-card:has(.coat-input:checked) .coat-badge{background:var(--pink);border-color:var(--pink);color:#fff}
+@media(max-width:720px){
+  .hero-services{max-width:none;margin-top:10px;padding:13px 14px 13px 16px}
+  .hs-text strong{font-size:19px}
+  .coat-row{margin:16px 0 24px}
+  .coat-card{grid-template-columns:auto 1fr;gap:6px 14px;padding:15px}
+  .coat-card .switch{grid-row:1/3;align-self:start;margin-top:2px}
+  .coat-text strong{font-size:14px}
+  .coat-badge{grid-column:2;justify-self:start;font-size:19px;padding:6px 12px}
+}
+@media(prefers-reduced-motion:reduce){.hero-services:hover .hs-arrow svg{animation:none}.coat-card .switch,.coat-card .switch::after{transition:none}}
