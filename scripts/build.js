@@ -147,7 +147,7 @@ for (const p of pages) write(p.file, head(fs.readFileSync(path.join(SRC, p.src),
 const built = [];
 const careers = { file: 'careers.html', path: '/careers', page: 'careers', title: 'Grooming Jobs in Tampa & Largo, FL | Pet Glam Spa Careers',
   desc: 'Join Pet Glam Spa in Tampa Heights or Largo, FL. We’re hiring pet groomers, bathers and front desk staff. Apply online with your résumé or portfolio.',
-  image: 'salon/groomer-with-doodle', imageAlt: 'A Pet Glam Spa groomer with a golden Doodle', schema: [org, crumbs([['Careers', '/careers']]), ...jobs] };
+  image: 'john/team-photo-1', imageAlt: 'The Pet Glam Spa team', schema: [org, crumbs([['Careers', '/careers']]), ...jobs] };
 built.push([careers, fs.readFileSync(path.join(SRC, 'careers.main.html'), 'utf8'), ['careers.js', 'motion.js']]);
 
 const gallery = { file: 'gallery.html', path: '/gallery', page: 'gallery', title: 'Before & After Dog and Cat Grooming | Pet Glam Spa',

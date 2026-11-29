@@ -6,6 +6,7 @@
     // John's newest photos first
     p('john/pastel-ears-poodle', 1000, 1285, 'dog', 'Pastel color ears', 'A white poodle with pastel pink and blue dyed ears and a floral bandana', ['dog', 'color']),
     p('john/scottish-fold-leopard', 1000, 1280, 'cat', 'Lion cut with leopard color', 'A Scottish Fold cat with a lion cut, leopard-print color on its body and an orange bow, on a pink chair', ['cat', 'color']),
+    p('john/grey-poodle-table', 768, 1024, 'dog', 'Poodle pom-pom tail', 'A grey poodle on the grooming table with a scissored pom-pom tail and sculpted legs', ['dog']),
     p('john/red-toy-poodle-face', 864, 1184, 'dog', 'Red Toy Poodle teddy face', 'A red toy poodle with a round teddy-bear face and long ears', ['dog']),
     p('john/princess-poodle-window', 1000, 1431, 'dog', 'Pet Glam princess', 'A cream poodle in a pink bandana posing on a pink chair by the salon window', ['dog', 'spa']),
     p('john/grey-doodle-face', 864, 1184, 'dog', 'Grey Doodle round face', 'A grey Doodle with a sculpted round face and muzzle', ['dog']),
@@ -23,7 +24,6 @@
     p('john/pomeranian-pink-chair', 1000, 1333, 'dog', 'Pom on the pink chair', 'A black Pomeranian on a pink velvet shell chair next to a gingerbread pillow', ['dog', 'spa']),
     p('john/schnauzer-puppy', 1000, 1333, 'dog', 'Schnauzer puppy', 'A Miniature Schnauzer puppy with a fluffy white beard', ['dog']),
     p('john/cream-bichon-face', 864, 1184, 'dog', 'Bichon face', 'A cream and white Bichon-style dog with a sculpted round face', ['dog']),
-    p('john/team-pug-harness', 1000, 1333, 'dog', 'Our team', 'Two Pet Glam Spa team members helping a pug into its harness', ['dog', 'team']),
     p('john/white-standard-poodle-full', 984, 1600, 'dog', 'Standard Poodle, show-style groom', 'A white standard poodle with a show-style continental groom standing on the grooming table', ['dog']),
     p('john/merle-poodle-face', 1000, 1333, 'dog', 'Merle Poodle teddy face', 'A merle poodle with a rounded teddy-bear face trim', ['dog']),
     p('salon/yorkie-bow', 1000, 1452, 'dog', 'Yorkie with a bow', 'A Yorkshire Terrier with a long silky coat and a pink bow', ['dog']),
@@ -48,6 +48,7 @@
     p('salon/black-tan-puppy', 1000, 1333, 'dog', 'First groom', 'A black and tan puppy after its first grooming visit', ['dog']),
     p('salon/white-poodle-bandana', 1000, 1135, 'dog', 'Poodle with a bandana', 'A white poodle with a round face trim and an orange bandana', ['dog']),
     p('john/black-poodle-after-2', 1000, 1333, 'dog', 'Black Poodle teddy face', 'A black poodle with a sculpted round teddy face', ['dog']),
+    p('john/team-photo-2', 768, 1024, 'dog', 'The Pet Glam team', 'Three Pet Glam Spa team members in pink uniforms sitting together on the grass', ['team']),
     p('salon/groomer-with-doodle', 1000, 1778, 'dog', 'Our team', 'A Pet Glam Spa groomer hugging a fluffy golden Doodle', ['dog', 'team'])
   ];
   const beforeAfter = [
@@ -60,7 +61,7 @@
   ];
   const videos = [
     { src: 'video/scissor-face.mp4', poster: 'video/scissor-face.jpg', w: 464, h: 832, cap: 'Scissor finish, in slow motion', alt: 'A groomer scissoring a white poodle’s face in slow motion' },
-    { src: 'video/scissor-bichon.mp4', poster: 'video/scissor-bichon.jpg', w: 540, h: 960, cap: 'Hand-scissored teddy face', alt: 'A groomer hand-scissoring a fluffy white dog’s teddy face' }
+    { src: 'video/scissor-bichon-v2.mp4', poster: 'video/scissor-bichon-v2.jpg', w: 540, h: 960, cap: 'Hand-scissored teddy face', alt: 'A groomer hand-scissoring a fluffy white dog’s teddy face' }
   ];
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
