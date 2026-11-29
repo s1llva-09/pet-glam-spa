@@ -29,7 +29,7 @@ const minPrice = (svc) => Math.min(...svc.prices);
 /* ---------- Structured data ---------- */
 const ORG_ID = SITE + '/#organization';
 const org = {
-  '@type': 'Organization', '@id': ORG_ID, name: 'Pet Glam Spa', url: SITE + '/', logo: SITE + '/media/icons/apple-touch-icon.png',
+  '@type': 'Organization', '@id': ORG_ID, name: 'Pet Glam Spa', url: SITE + '/', logo: SITE + '/media/brand/logo-square-512.jpg',
   slogan: 'Groomed with Love, Styled with Glam.', sameAs: ['https://www.instagram.com/petglamspa.official/', 'https://www.facebook.com/profile.php?id=61573016331979', 'https://x.com/petglamspa', 'https://www.linkedin.com/company/pet-glam-spa/'],
   hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'AKC S.A.F.E. Salon', credentialCategory: 'certification',
     recognizedBy: { '@type': 'Organization', name: 'American Kennel Club', url: 'https://www.akc.org/' } },
@@ -41,7 +41,7 @@ function business(s) {
     '@type': 'LocalBusiness', '@id': `${SITE}/${s.slug}#business`, name: `Pet Glam Spa ${s.name}`, url: `${SITE}/${s.slug}`,
     description: `Luxury dog and cat grooming in ${s.name}: full grooms, baths, cat grooming, spa add-ons and creative color.`,
     image: [media('john/pastel-ears-poodle'), media('john/bath-time-duck'), media('john/princess-poodle-window')],
-    logo: SITE + '/media/icons/apple-touch-icon.png', telephone: '+1-' + s.phone.replace(/\D/g, '').replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3'), email: s.email,
+    logo: SITE + '/media/brand/logo-square-512.jpg', telephone: '+1-' + s.phone.replace(/\D/g, '').replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3'), email: s.email,
     priceRange: '$45–$470', currenciesAccepted: 'USD', parentOrganization: { '@id': ORG_ID },
     address: { '@type': 'PostalAddress', streetAddress: s.street, addressLocality: city, addressRegion: region, postalCode: zip, addressCountry: 'US' },
     geo: { '@type': 'GeoCoordinates', latitude: s.lat, longitude: s.lng },
@@ -71,7 +71,7 @@ const jobs = [
 ].map(([title, text]) => ({
   '@type': 'JobPosting', title, description: `<p>${text}</p><p>Positions available at our Tampa Heights and Largo salons. Apply online at ${SITE}/careers with your résumé, portfolio or certificates.</p>`,
   datePosted: TODAY, validThrough: new Date(Date.now() + 120 * 864e5).toISOString().slice(0, 10) + 'T23:59', employmentType: ['FULL_TIME', 'PART_TIME'], directApply: true,
-  hiringOrganization: { '@type': 'Organization', name: 'Pet Glam Spa', sameAs: SITE + '/', logo: SITE + '/media/icons/apple-touch-icon.png' },
+  hiringOrganization: { '@type': 'Organization', name: 'Pet Glam Spa', sameAs: SITE + '/', logo: SITE + '/media/brand/logo-square-512.jpg' },
   jobLocation: D.salons.map(s => { const [city, rest] = s.city.split(', '), [region, zip] = rest.split(' '); return { '@type': 'Place', address: { '@type': 'PostalAddress', streetAddress: s.street, addressLocality: city, addressRegion: region, postalCode: zip, addressCountry: 'US' } }; })
 }));
 
