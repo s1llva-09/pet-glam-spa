@@ -61,7 +61,8 @@
   ];
   const videos = [
     { src: 'video/scissor-face.mp4', poster: 'video/scissor-face.jpg', w: 464, h: 832, cap: 'Scissor finish, in slow motion', alt: 'A groomer scissoring a white poodle’s face in slow motion' },
-    { src: 'video/scissor-bichon-v2.mp4', poster: 'video/scissor-bichon-v2.jpg', w: 540, h: 960, cap: 'Hand-scissored teddy face', alt: 'A groomer hand-scissoring a fluffy white dog’s teddy face' }
+    { src: 'video/scissor-bichon-v2.mp4', poster: 'video/scissor-bichon-v2.jpg', w: 540, h: 960, cap: 'Hand-scissored teddy face', alt: 'A groomer hand-scissoring a fluffy white dog’s teddy face' },
+    { src: 'video/poodle-pov.mp4', poster: 'video/poodle-pov.jpg', w: 480, h: 708, cap: 'Toy Poodle, groomer’s view', alt: 'A red Toy Poodle being scissored into a round teddy face, filmed from the groomer’s point of view in the pink salon' }
   ];
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
