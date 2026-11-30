@@ -104,7 +104,7 @@ const fromShell = (p, main, scripts) => shell.replace('{{title}}', esc(p.title))
   .replace('{{scripts}}', scripts.map(s => `<script src="/${s}" defer></script>`).join('\n')).replace('{{main}}', main);
 
 /* ---------- Blog ---------- */
-const postPhoto = (slug) => /cat|purr/.test(slug) ? 'salon/cat-spa-turban' : /doodle/.test(slug) ? 'john/doodle-pigtails'
+const postPhoto = (slug) => /cat|purr/.test(slug) ? 'john/grey-cat-pink-tulle' : /doodle/.test(slug) ? 'john/doodle-pigtails'
   : /matting/.test(slug) ? 'salon/samoyed' : /summer/.test(slug) ? 'salon/pug-spa-cucumbers' : /luxury/.test(slug) ? 'salon/poodle-pink-throne'
   : /industry|best-groomer/.test(slug) ? 'salon/groomer-with-doodle' : /why-go/.test(slug) ? 'john/white-standard-poodle-full'
   : /essential/.test(slug) ? 'salon/yorkie-bow' : /owners/.test(slug) ? 'john/merle-poodle-face' : 'john/apricot-poodle-face';

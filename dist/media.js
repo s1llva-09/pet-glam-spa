@@ -13,6 +13,9 @@
     p('john/princess-poodle-window', 1000, 1431, 'dog', 'Pet Glam princess', 'A cream poodle in a pink bandana posing on a pink chair by the salon window', ['dog', 'spa']),
     p('john/white-doodle-face', 1000, 1333, 'dog', 'Doodle teddy face', 'A white Doodle with a rounded teddy face and fluffy ears', ['dog']),
     p('john/white-pomeranian-halloween', 1000, 1333, 'dog', 'Pomeranian glam', 'A white Pomeranian with rhinestones and a purple tulle collar', ['dog', 'color']),
+    p('john/dachshund-tub-neon', 1000, 1333, 'dog', 'Bath time, Guau Guau!', 'A wet long-haired Dachshund licking its nose in the spa tub under the pink “You look Guau Guau!” neon sign', ['dog', 'spa']),
+    p('john/frenchie-tub', 1000, 1333, 'dog', 'Frenchie spa bath', 'A black French Bulldog resting its paws on the edge of the spa tub under a green flower wall', ['dog', 'spa']),
+    p('john/schnauzer-pink-wall', 1000, 1333, 'dog', 'Schnauzer trim', 'A black and tan Schnauzer with a fresh trim and an orange flower collar, sitting in front of the pink wall', ['dog']),
     p('john/bath-time-duck', 1000, 1333, 'dog', 'Bath time', 'A groomer bathing a smiling black dog with a rubber duck on its head under a “You look Guau Guau!” neon sign', ['dog', 'spa', 'team']),
     p('john/tabby-cat-flowers', 900, 1599, 'cat', 'Kitty with a flower collar', 'A tabby cat with a crochet flower collar and a gem on its ear', ['cat']),
     p('john/doodle-pigtails', 1000, 1103, 'dog', 'Doodle pigtails', 'A Doodle with a round face and ears tied into pigtails', ['dog', 'color']),
@@ -27,14 +30,12 @@
     p('salon/yorkie-bow', 1000, 1452, 'dog', 'Yorkie with a bow', 'A Yorkshire Terrier with a long silky coat and a pink bow', ['dog']),
     p('salon/pug-spa-cucumbers', 1000, 1248, 'dog', 'Spa day', 'A pug relaxing in a towel with cucumber slices over its eyes', ['dog', 'spa']),
     p('john/apricot-poodle-face', 1000, 1333, 'dog', 'Toy Poodle round face', 'An apricot toy poodle with a round face and long feathered ears', ['dog']),
-    p('salon/cat-spa-turban', 612, 589, 'cat', 'Kitty Glam Bath', 'A cat in a bathtub with a towel wrapped on its head', ['cat', 'spa']),
     p('salon/tiger-color-dog', 768, 768, 'dog', 'Color Lounge', 'A dog colored with pet-safe dye in orange and black tiger stripes', ['dog', 'color']),
     p('john/white-maltipoo-face', 1000, 1333, 'dog', 'Maltipoo puppy cut', 'A white Maltipoo with a fresh round puppy-cut face', ['dog']),
     p('salon/black-poodle-show', 1000, 1000, 'dog', 'Signature groom', 'A black standard poodle with a sculpted show-style groom', ['dog']),
     p('john/merle-poodle-full', 1000, 1333, 'dog', 'Merle Poodle full groom', 'A merle poodle sitting tall after a full groom', ['dog']),
     p('salon/shih-tzu-birthday', 1000, 1333, 'dog', 'Birthday glam', 'A Shih Tzu in a floral bandana posing next to a birthday cake', ['dog']),
     p('salon/poodle-pink-throne', 1000, 1764, 'dog', 'Our photo corner', 'A white poodle posing on a pink velvet chair in front of a flower wall', ['dog', 'spa']),
-    p('salon/cat-robe', 612, 408, 'cat', 'After the bath', 'A cat wrapped in a soft blue robe after its bath', ['cat', 'spa']),
     p('salon/schnauzer-face', 1000, 1333, 'dog', 'Schnauzer trim', 'A grey Miniature Schnauzer with a classic beard and brows trim', ['dog']),
     p('salon/apricot-teddy-face', 1000, 1237, 'dog', 'Teddy bear face', 'An apricot poodle mix with a round teddy bear face', ['dog']),
     p('salon/samoyed', 1000, 1400, 'dog', 'Samoyed blowout', 'A fluffy white Samoyed after a bath and full blowout', ['dog']),
@@ -59,6 +60,8 @@
   const videos = [
     { src: 'video/scissor-face.mp4', poster: 'video/scissor-face.jpg', w: 464, h: 832, cap: 'Scissor finish, in slow motion', alt: 'A groomer scissoring a white poodle’s face in slow motion' },
     { src: 'video/scissor-bichon-v3.mp4', poster: 'video/scissor-bichon-v3.jpg', w: 540, h: 960, cap: 'Hand-scissored teddy face', alt: 'A groomer hand-scissoring a fluffy white dog’s teddy face' },
+    { src: 'video/cocker-head-massage.mp4', poster: 'video/cocker-head-massage.jpg', w: 464, h: 832, cap: 'Spa head massage', alt: 'A Cocker Spaniel enjoying a pink head massager during its bath' },
+    { src: 'video/frenchie-bath.mp4', poster: 'video/frenchie-bath.jpg', w: 540, h: 960, cap: 'Frenchie bath time', alt: 'A groomer in pink gloves gently bathing a black French Bulldog in the spa tub' },
     { src: 'video/poodle-pov-v2.mp4', poster: 'video/poodle-pov-v2.jpg', w: 480, h: 708, cap: 'Toy Poodle, groomer’s view', alt: 'A red Toy Poodle being scissored into a round teddy face, filmed from the groomer’s point of view in the pink salon' }
   ];
 
