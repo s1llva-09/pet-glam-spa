@@ -627,3 +627,19 @@
   .training-band{flex-direction:column;align-items:flex-start;padding:20px}
   .tb-text strong{font-size:21px}
 }
+
+/* ---------- Phones: show the whole pet, blurred copy of the photo fills the frame ---------- */
+@media(max-width:900px){
+  .fit-photo{position:relative;overflow:hidden;border-radius:44px 10px 10px 10px;background:#f3d5e6;isolation:isolate}
+  .fit-photo::before{content:"";position:absolute;inset:-30px;z-index:-1;background:var(--hero-bg) center/cover no-repeat;filter:blur(22px) saturate(1.15);opacity:.85}
+  .fit-photo img,.fit-photo img[src*="white-standard-poodle-full"],.fit-photo img[src*="grey-cat-pink-tulle"]{display:block;width:100%;height:340px;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:0;background:transparent}
+}
+@media(max-width:720px){
+  .fit-photo img,.fit-photo img[src*="white-standard-poodle-full"],.fit-photo img[src*="grey-cat-pink-tulle"]{height:300px}
+}
+/* Desktop too: whole pet visible, no cropped legs or faces */
+@media(min-width:901px){
+  .fit-photo{position:relative;overflow:hidden;border-radius:90px 12px 12px 12px;background:#f3d5e6;isolation:isolate}
+  .fit-photo::before{content:"";position:absolute;inset:-30px;z-index:-1;background:var(--hero-bg) center/cover no-repeat;filter:blur(24px) saturate(1.15);opacity:.85}
+  .fit-photo img,.fit-photo img[src*="white-standard-poodle-full"],.fit-photo img[src*="grey-cat-pink-tulle"]{display:block;aspect-ratio:1/1;object-fit:contain;object-position:center;border-radius:0;background:transparent}
+}
