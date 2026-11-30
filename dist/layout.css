@@ -693,3 +693,25 @@
   .book-card-addr{font-size:11px}
   .hero-stats dd{font-size:26px}
 }
+
+/* ---------- Mobile menu: text or call the chosen spa ---------- */
+.nav-book{flex-wrap:wrap}
+.nav-contact{flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;padding-top:18px;border-top:1px solid #ffffff1f}
+.nav-contact p{grid-column:1/-1;margin:0 0 2px;font:italic 400 17px/1.2 Georgia,serif;color:#e9dfe5}
+.nc-btn{display:flex;align-items:center;gap:11px;padding:13px 14px;border:1px solid #ffffff38;border-radius:8px;color:#fff;transition:border-color .2s ease,background .2s ease}
+.nc-btn:hover,.nc-btn:focus-visible{border-color:var(--pink);background:#ffffff0d}
+.nc-btn .ui-icon{flex:0 0 20px;width:20px;height:20px;color:#f39ac8}
+.nc-btn span{display:flex;flex-direction:column;min-width:0}
+.nc-btn strong{font-size:13px;font-weight:600;line-height:1.2}
+.nc-btn small{font-size:11px;color:#b6b1b4;white-space:nowrap}
+@media(max-width:720px){
+  .site-nav{height:calc(100dvh - 62px)}
+  .nav-group{padding:12px 0}
+  .nav-main{font-size:27px}
+  .nav-sub{padding-top:10px;gap:7px}
+  .nav-sub a,.nav-sub a:first-child,.nav-sub a:last-child{padding:7px 12px;font-size:12.5px}
+  .nav-book{padding-top:16px}
+  .nav-contact{margin-top:14px;padding-top:14px}
+  .nav-contact p{font-size:16px}
+  .nc-btn{padding:11px 12px}
+}

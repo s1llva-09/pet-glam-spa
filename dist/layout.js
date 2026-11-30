@@ -24,6 +24,8 @@
   const telHref = (phone) => 'tel:+1' + phone.replace(/\D/g, '');
   const smsHref = (phone) => 'sms:+1' + phone.replace(/\D/g, '');
   const chat = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5Z"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/></svg>';
+  const phoneIco = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>';
+  const navContact = () => `<div class="nav-contact"><p>Questions before you book?</p><a class="nc-btn" data-salon-sms href="${smsHref(salon().text)}">${chat}<span><strong>Text us</strong><small data-salon-text></small></span></a><a class="nc-btn" data-salon-tel href="${telHref(salon().phone)}">${phoneIco}<span><strong>Call</strong><small data-salon-phone></small></span></a></div>`;
   const msgBtn = (cls) => `<a class="msg-btn ${cls}" data-salon-sms href="${smsHref(salon().text)}" aria-label="Text ${salon().name}">${chat}<span>Text</span></a>`;
   const mapsUrl = (s) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`Pet Glam Spa ${s.street} ${s.city}`);
   const escape = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -62,7 +64,7 @@
 <a class="brand" href="/"><b class="brand-text">Pet Glam Spa<small>BOUTIQUE · GROOMING · WELLNESS</small></b></a>
 <nav id="navigation" class="site-nav" aria-label="Main navigation">
 ${navHtml}
-<div class="nav-book"><p><span>Booking at</span><strong data-salon-name></strong><button type="button" class="change-salon" data-change>Change</button></p><a class="button button-pink" data-book href="${bookUrl()}" ${target}>Book Now</a></div>
+<div class="nav-book"><p><span>Booking at</span><strong data-salon-name></strong><button type="button" class="change-salon" data-change>Change</button></p><a class="button button-pink" data-book href="${bookUrl()}" ${target}>Book Now</a>${navContact()}</div>
 </nav>
 <div class="header-book">
 <p class="book-where">${pin}<span><span class="sr-only">Booking at </span><strong data-salon-name></strong></span><button type="button" class="change-salon" data-change>Change</button></p>
@@ -111,7 +113,9 @@ ${data.salons.map(s => `<button type="button" class="salon-option" data-salon="$
     const s = salon();
     document.querySelectorAll('[data-book]').forEach(a => { a.href = bookUrl(); a.setAttribute('aria-label', `Book now at ${s.name} on Square`); });
     document.querySelectorAll('[data-salon-name]').forEach(n => { n.textContent = s.name; });
-    document.querySelectorAll('[data-salon-tel]').forEach(a => { a.href = telHref(s.phone); });
+    document.querySelectorAll('[data-salon-tel]').forEach(a => { a.href = telHref(s.phone); a.setAttribute('aria-label', `Call ${s.name} at ${s.phone}`); });
+    document.querySelectorAll('[data-salon-text]').forEach(n => { n.textContent = s.text; });
+    document.querySelectorAll('[data-salon-phone]').forEach(n => { n.textContent = s.phone; });
     document.querySelectorAll('[data-salon-sms]').forEach(a => { a.href = smsHref(s.text); a.setAttribute('aria-label', `Text ${s.name} at ${s.text}`); });
     document.querySelectorAll('button[data-salon]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.salon === s.id)));
   }
