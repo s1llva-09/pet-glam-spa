@@ -151,9 +151,9 @@ const careers = { file: 'careers.html', path: '/careers', page: 'careers', title
 built.push([careers, fs.readFileSync(path.join(SRC, 'careers.main.html'), 'utf8'), ['careers.js', 'motion.js']]);
 
 const training = { file: 'grooming-training.html', path: '/grooming-training', page: 'training', title: 'Private Dog Grooming Training | Pet Glam Spa',
-  desc: 'Private, one-on-one dog grooming training at Pet Glam Spa: 4 weeks, about 30 to 40 hours of hands-on instruction with live dog models and tools included. Tuition $3,500.',
+  desc: 'Private, one-on-one dog grooming training at Pet Glam Spa: 4 weeks, about 40 hours of hands-on instruction with live dog models and tools included. Tuition $4,000.',
   image: 'john/grey-poodle-table', imageAlt: 'A groomer scissoring a grey poodle at Pet Glam Spa',
-  schema: [org, crumbs([['Services & Pricing', '/#services'], ['Grooming Training', '/grooming-training']]), { '@type': 'Course', name: 'Private Dog Grooming Training', description: 'Private, hands-on dog grooming training: tools, techniques, safety and client handling. 4 weeks, about 30 to 40 hours of one-on-one instruction with live dog models.', provider: { '@id': ORG_ID }, offers: { '@type': 'Offer', price: 3500, priceCurrency: 'USD', category: 'Paid', url: SITE + '/grooming-training' } }] };
+  schema: [org, crumbs([['Services & Pricing', '/#services'], ['Grooming Training', '/grooming-training']]), { '@type': 'Course', name: 'Private Dog Grooming Training', description: 'Private, hands-on dog grooming training: tools, techniques, safety and client handling. 4 weeks, about 40 hours of one-on-one instruction with live dog models.', provider: { '@id': ORG_ID }, offers: { '@type': 'Offer', price: 4000, priceCurrency: 'USD', category: 'Paid', url: SITE + '/grooming-training' } }] };
 built.push([training, fs.readFileSync(path.join(SRC, 'grooming-training.main.html'), 'utf8'), ['motion.js']]);
 
 const gallery = { file: 'gallery.html', path: '/gallery', page: 'gallery', title: 'Before & After Dog and Cat Grooming | Pet Glam Spa',
