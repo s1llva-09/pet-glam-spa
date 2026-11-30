@@ -87,9 +87,9 @@ ${navHtml}
   const sheet = `<div class="salon-sheet" id="salon-sheet" hidden>
 <div class="sheet-backdrop" data-close></div>
 <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-<div class="sheet-head"><p id="sheet-title">Choose your salon</p><button type="button" class="sheet-close" data-close aria-label="Close">×</button></div>
+<div class="sheet-head"><p id="sheet-title">Choose your spa</p><button type="button" class="sheet-close" data-close aria-label="Close">×</button></div>
 ${data.salons.map(s => `<button type="button" class="salon-option" data-salon="${s.id}" aria-pressed="false"><strong>${escape(s.name)}</strong><span>${escape(s.street)} · ${escape(openNow(s))}</span></button>`).join('')}
-<button type="button" class="locate" data-locate>${pin}Find my closest salon</button>
+<button type="button" class="locate" data-locate>${pin}Find my closest spa</button>
 <p class="salon-status" data-salon-status aria-live="polite"></p>
 </div>
 </div>`;
@@ -156,21 +156,21 @@ ${data.salons.map(s => `<button type="button" class="salon-option" data-salon="$
   const setLocating = (busy) => document.querySelectorAll('[data-locate]').forEach(b => { b.disabled = busy; });
   function findNearest(automatic) {
     if (!('geolocation' in navigator)) {
-      if (!automatic) setStatus('Location isn’t available in this browser. Choose your salon above.');
+      if (!automatic) setStatus('Location isn’t available in this browser. Choose your spa above.');
       return;
     }
     setLocating(true);
-    if (!automatic) setStatus('Finding the salon closest to you…');
+    if (!automatic) setStatus('Finding the spa closest to you…');
     navigator.geolocation.getCurrentPosition(pos => {
       setLocating(false);
       const here = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       const nearest = data.salons.map(s => ({ s, d: miles(here, s) })).sort((a, b) => a.d - b.d)[0];
       const distance = nearest.d < 1 ? 'less than a mile' : `about ${Math.round(nearest.d)} mi`;
-      setSalon(nearest.s.id, `${nearest.s.name} is your closest salon, ${distance} away.`);
+      setSalon(nearest.s.id, `${nearest.s.name} is your closest spa, ${distance} away.`);
       document.dispatchEvent(new CustomEvent('petglam:nearest', { detail: nearest.s.id }));
     }, () => {
       setLocating(false);
-      setStatus(automatic ? '' : 'We couldn’t get your location. Choose your salon above.');
+      setStatus(automatic ? '' : 'We couldn’t get your location. Choose your spa above.');
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
   document.addEventListener('click', (e) => { if (e.target.closest('[data-locate]')) findNearest(false); });

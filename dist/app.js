@@ -56,7 +56,7 @@
     const s = P.salon();
     const list = data.extras.filter(x => x.category === state.extra && (state.pet === 'dog' || !x.dog_only));
     if (!list.length) {
-      el('extras-grid').innerHTML = '<p class="pricing-note">The current creative grooming menu is listed for dogs. Please ask the salon about options for your cat.</p>';
+      el('extras-grid').innerHTML = '<p class="pricing-note">The current creative grooming menu is listed for dogs. Please ask the spa about options for your cat.</p>';
     } else {
       el('extras-grid').innerHTML = list.map(x => {
         const p = x.prices.length === 1 ? x.prices[0] : x.prices[state.weight];

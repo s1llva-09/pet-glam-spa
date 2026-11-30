@@ -31,7 +31,7 @@
   <dl class="salon-facts">
     <div><dt>Address</dt><dd>${escape(s.street)}<br>${escape(s.city)}<br><a class="text-link" href="${escape(P.mapsUrl(s))}" ${target}>Get directions</a></dd></div>
     <div><dt>Hours</dt><dd>${s.hours.map(([d, h]) => `<span class="hours-row"><span>${escape(d)}</span><span>${escape(h)}</span></span>`).join('')}</dd></div>
-    <div><dt>Contact</dt><dd><a href="${P.telHref(s.phone)}">${escape(s.phone)}</a><br><a href="mailto:${escape(s.email)}">Email the salon</a></dd></div>
+    <div><dt>Contact</dt><dd><a href="${P.telHref(s.phone)}">${escape(s.phone)}</a><br><a href="mailto:${escape(s.email)}">Email the spa</a></dd></div>
     <div class="akc"><dt>Safety</dt><dd><strong>AKC S.A.F.E. Salon</strong>Certified by the American Kennel Club in safety, assurance, fundamentals and education.</dd></div>
   </dl>
 </section>
@@ -89,11 +89,11 @@ ${other.map(o => `<section class="other-salon"><p>Closer to ${escape(o.name)}?</
   ${pet === 'dog' ? '<div class="vid-row" data-media="videos"></div>' : ''}
 </section>
 <section class="page-section split" aria-labelledby="extras-title">
-  <div><p class="eyebrow">ADD A LITTLE EXTRA</p><h2 id="extras-title">Spa<br><em>extras.</em></h2><p class="pricing-note">Booked at <span data-salon-name></span>. <button type="button" class="change-salon" data-change>Change salon</button></p></div>
+  <div><p class="eyebrow">ADD A LITTLE EXTRA</p><h2 id="extras-title">Spa<br><em>extras.</em></h2><p class="pricing-note">Booked at <span data-salon-name></span>. <button type="button" class="change-salon" data-change>Change spa</button></p></div>
   <div class="extras-grid">${extras.map(x => `<article class="extra-item"><div><p class="extra-name">${escape(x.name)}</p><a data-extra-id="${x.id || ''}" href="${escape(P.bookUrl(x.id))}" ${target}>${x.note ? escape(x.note) + ' · ' : ''}${x.id ? 'Book on Square' : 'Book a groom'}</a></div><span class="extra-price">${money(x.prices[0])}</span></article>`).join('')}</div>
 </section>
 <section class="other-salon"><p>Not sure which ${pet === 'dog' ? 'groom' : 'option'} fits?</p><a class="text-link" href="/#services">Compare prices by weight</a><a class="button button-white" data-book href="${escape(P.bookUrl())}" ${target}>Book Now</a></section>`;
-    // Keep the "your salon" highlight and the extras links in sync with the chosen salon.
+    // Keep the "your spa" highlight and the extras links in sync with the chosen salon.
     P.onChange((s) => {
       document.querySelectorAll('[data-where]').forEach(a => { a.className = 'button ' + (a.dataset.where === s.id ? 'button-pink' : 'button-outline'); });
       document.querySelectorAll('[data-extra-id]').forEach(a => { a.href = P.bookUrl(a.dataset.extraId || null); });
