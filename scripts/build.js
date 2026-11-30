@@ -137,7 +137,7 @@ const petPage = (pet) => { const list = D.core.filter(x => x.pet === pet), from 
 
 pages.push({ file: 'index.html', path: '/', src: 'index.html', title: 'Pet Glam Spa | Dog & Cat Grooming in Tampa & Largo, FL',
   desc: 'Luxury dog and cat grooming in Tampa Heights and Largo, FL: full grooms, baths, cat grooming, spa add-ons and creative color. Book online in minutes.',
-  image: 'john/pastel-ears-poodle', imageAlt: 'A freshly groomed white poodle with pastel ears at Pet Glam Spa',
+  image: 'john/merle-doodle-pink', imageAlt: 'A merle Doodle with a round, hand-scissored teddy face at Pet Glam Spa',
   schema: [org, { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Pet Glam Spa', publisher: { '@id': ORG_ID } }, ...D.salons.map(business), faqs(indexSrc)] });
 D.salons.forEach(s => pages.push(salonPage(s)));
 pages.push(petPage('dog'), petPage('cat'));
