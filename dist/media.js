@@ -149,9 +149,17 @@ ${img(b.after, '(max-width: 720px) 92vw, 640px')}
   document.querySelectorAll('.hero-video').forEach(v => {
     const btn = v.parentElement.querySelector('.hero-vid-toggle');
     const sync = () => { btn.classList.toggle('is-paused', v.paused); btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); };
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+    // Always try to autoplay (muted, slow motion); the pause button stays for anyone who wants it still.
+    // iPhones in Low Power Mode block autoplay: start it on the visitor's first touch instead.
+    let userPaused = false;
+    v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    const start = () => { if (!userPaused && v.paused) v.play().catch(() => {}); };
+    start(); v.addEventListener('loadeddata', start, { once: true });
+    const kick = () => { start(); ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(t => window.removeEventListener(t, kick)); };
+    ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(t => window.addEventListener(t, kick, { passive: true }));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
     v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
-    btn.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
+    btn.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play().catch(() => {}); } else { userPaused = true; v.pause(); } });
   });
 
   document.addEventListener('input', (e) => {

@@ -85,7 +85,6 @@ ${msgBtn('msg-header').replace('<span>Text</span>', '<span>Text us</span>')}
 
   const bar = `<div class="mobile-booking" id="mobile-booking">
 <p class="mb-where"><span>Booking at</span><strong data-salon-name></strong><button type="button" class="change-salon" data-change>Change</button></p>
-${msgBtn('msg-bar')}
 <a class="button button-pink" data-book href="${bookUrl()}" ${target}>Book Now</a>
 </div>`;
 
