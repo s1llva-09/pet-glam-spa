@@ -5,6 +5,7 @@
   const photos = [
     // John's newest photos first
     p('john/merle-doodle-pink', 1000, 1302, 'dog', 'Merle Doodle teddy face', 'A merle Doodle with a round, hand-scissored teddy face and fluffy ears on a pink background', ['dog']),
+    p('john/pomeranian-blush-bowtie', 1000, 1200, 'dog', 'Pomeranian teddy bear', 'A white Pomeranian with a round teddy-bear trim, pink blush cheeks and a black bow tie', ['dog']),
     p('john/pastel-ears-poodle', 1000, 1285, 'dog', 'Pastel color ears', 'A white poodle with pastel pink and blue dyed ears and a floral bandana', ['dog', 'color']),
     p('john/scottish-fold-leopard', 1000, 1280, 'cat', 'Lion cut with leopard color', 'A Scottish Fold cat with a lion cut, leopard-print color on its body and an orange bow, on a pink chair', ['cat', 'color']),
     p('john/grey-poodle-table', 768, 1024, 'dog', 'Poodle pom-pom tail', 'A grey poodle on the grooming table with a scissored pom-pom tail and sculpted legs', ['dog']),
