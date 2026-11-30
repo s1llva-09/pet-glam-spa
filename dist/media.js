@@ -7,25 +7,21 @@
     p('john/pastel-ears-poodle', 1000, 1285, 'dog', 'Pastel color ears', 'A white poodle with pastel pink and blue dyed ears and a floral bandana', ['dog', 'color']),
     p('john/scottish-fold-leopard', 1000, 1280, 'cat', 'Lion cut with leopard color', 'A Scottish Fold cat with a lion cut, leopard-print color on its body and an orange bow, on a pink chair', ['cat', 'color']),
     p('john/grey-poodle-table', 768, 1024, 'dog', 'Poodle pom-pom tail', 'A grey poodle on the grooming table with a scissored pom-pom tail and sculpted legs', ['dog']),
-    p('john/red-toy-poodle-face', 864, 1184, 'dog', 'Red Toy Poodle teddy face', 'A red toy poodle with a round teddy-bear face and long ears', ['dog']),
+    p('john/merle-poodle-face', 1000, 1333, 'dog', 'Merle Poodle teddy face', 'A merle poodle with a rounded teddy-bear face trim', ['dog']),
     p('john/princess-poodle-window', 1000, 1431, 'dog', 'Pet Glam princess', 'A cream poodle in a pink bandana posing on a pink chair by the salon window', ['dog', 'spa']),
-    p('john/grey-doodle-face', 864, 1184, 'dog', 'Grey Doodle round face', 'A grey Doodle with a sculpted round face and muzzle', ['dog']),
+    p('john/white-doodle-face', 1000, 1333, 'dog', 'Doodle teddy face', 'A white Doodle with a rounded teddy face and fluffy ears', ['dog']),
     p('john/white-pomeranian-halloween', 1000, 1333, 'dog', 'Pomeranian glam', 'A white Pomeranian with rhinestones and a purple tulle collar', ['dog', 'color']),
     p('john/bath-time-duck', 1000, 1333, 'dog', 'Bath time', 'A groomer bathing a smiling black dog with a rubber duck on its head under a “You look Guau Guau!” neon sign', ['dog', 'spa', 'team']),
     p('john/tabby-cat-flowers', 900, 1599, 'cat', 'Kitty with a flower collar', 'A tabby cat with a crochet flower collar and a gem on its ear', ['cat']),
     p('john/doodle-pigtails', 1000, 1103, 'dog', 'Doodle pigtails', 'A Doodle with a round face and ears tied into pigtails', ['dog', 'color']),
-    p('john/bichon-big-ears', 864, 1184, 'dog', 'Bichon round head', 'A white Bichon-style groom with a round head and full ears', ['dog']),
     p('john/sheltie-groom', 1000, 1333, 'dog', 'Sheltie tidy groom', 'A Shetland Sheepdog standing on the table after a neat tidy groom', ['dog']),
     p('john/grey-cat-pink-tulle', 1000, 1333, 'cat', 'Kitty glam', 'A grey cat with a pink tulle collar and a rhinestone on its forehead', ['cat']),
     p('john/yorkie-show-coat', 729, 486, 'dog', 'Yorkie show coat', 'A Yorkshire Terrier with a long, silky show coat and a red bow', ['dog']),
     p('john/shih-tzu-pink-color', 346, 327, 'dog', 'Pink color accents', 'A Shih Tzu with pink colored ears, tail and paws', ['dog', 'color']),
     p('john/lion-cut-cat', 392, 570, 'cat', 'Cat lion cut', 'A long-haired cat with a lion cut, full mane and fluffy boots', ['cat']),
-    p('john/red-toy-poodle-face-2', 864, 1184, 'dog', 'Toy Poodle teddy face', 'A red toy poodle with a teddy face and feathered ears', ['dog']),
     p('john/pomeranian-pink-chair', 1000, 1333, 'dog', 'Pom on the pink chair', 'A black Pomeranian on a pink velvet shell chair next to a gingerbread pillow', ['dog', 'spa']),
     p('john/schnauzer-puppy', 1000, 1333, 'dog', 'Schnauzer puppy', 'A Miniature Schnauzer puppy with a fluffy white beard', ['dog']),
-    p('john/cream-bichon-face', 864, 1184, 'dog', 'Bichon face', 'A cream and white Bichon-style dog with a sculpted round face', ['dog']),
     p('john/white-standard-poodle-full', 984, 1600, 'dog', 'Standard Poodle, show-style groom', 'A white standard poodle with a show-style continental groom standing on the grooming table', ['dog']),
-    p('john/merle-poodle-face', 1000, 1333, 'dog', 'Merle Poodle teddy face', 'A merle poodle with a rounded teddy-bear face trim', ['dog']),
     p('salon/yorkie-bow', 1000, 1452, 'dog', 'Yorkie with a bow', 'A Yorkshire Terrier with a long silky coat and a pink bow', ['dog']),
     p('salon/pug-spa-cucumbers', 1000, 1248, 'dog', 'Spa day', 'A pug relaxing in a towel with cucumber slices over its eyes', ['dog', 'spa']),
     p('john/apricot-poodle-face', 1000, 1333, 'dog', 'Toy Poodle round face', 'An apricot toy poodle with a round face and long feathered ears', ['dog']),
@@ -35,7 +31,6 @@
     p('salon/black-poodle-show', 1000, 1000, 'dog', 'Signature groom', 'A black standard poodle with a sculpted show-style groom', ['dog']),
     p('john/merle-poodle-full', 1000, 1333, 'dog', 'Merle Poodle full groom', 'A merle poodle sitting tall after a full groom', ['dog']),
     p('salon/shih-tzu-birthday', 1000, 1333, 'dog', 'Birthday glam', 'A Shih Tzu in a floral bandana posing next to a birthday cake', ['dog']),
-    p('john/white-doodle-face', 1000, 1333, 'dog', 'Doodle teddy face', 'A white Doodle with a rounded teddy face and fluffy ears', ['dog']),
     p('salon/poodle-pink-throne', 1000, 1764, 'dog', 'Our photo corner', 'A white poodle posing on a pink velvet chair in front of a flower wall', ['dog', 'spa']),
     p('salon/cat-robe', 612, 408, 'cat', 'After the bath', 'A cat wrapped in a soft blue robe after its bath', ['cat', 'spa']),
     p('salon/schnauzer-face', 1000, 1333, 'dog', 'Schnauzer trim', 'A grey Miniature Schnauzer with a classic beard and brows trim', ['dog']),
@@ -62,7 +57,7 @@
   const videos = [
     { src: 'video/scissor-face.mp4', poster: 'video/scissor-face.jpg', w: 464, h: 832, cap: 'Scissor finish, in slow motion', alt: 'A groomer scissoring a white poodle’s face in slow motion' },
     { src: 'video/scissor-bichon-v3.mp4', poster: 'video/scissor-bichon-v3.jpg', w: 540, h: 960, cap: 'Hand-scissored teddy face', alt: 'A groomer hand-scissoring a fluffy white dog’s teddy face' },
-    { src: 'video/poodle-pov.mp4', poster: 'video/poodle-pov.jpg', w: 480, h: 708, cap: 'Toy Poodle, groomer’s view', alt: 'A red Toy Poodle being scissored into a round teddy face, filmed from the groomer’s point of view in the pink salon' }
+    { src: 'video/poodle-pov-v2.mp4', poster: 'video/poodle-pov-v2.jpg', w: 480, h: 708, cap: 'Toy Poodle, groomer’s view', alt: 'A red Toy Poodle being scissored into a round teddy face, filmed from the groomer’s point of view in the pink salon' }
   ];
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

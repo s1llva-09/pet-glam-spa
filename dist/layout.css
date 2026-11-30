@@ -578,3 +578,14 @@
   .coat-badge{grid-column:2;justify-self:start;font-size:19px;padding:6px 12px}
 }
 @media(prefers-reduced-motion:reduce){.hero-services:hover .hs-arrow svg{animation:none}.coat-card .switch,.coat-card .switch::after{transition:none}}
+
+/* ---------- Service & salon page heroes: photo sized by CSS, compact on phones ---------- */
+.page-hero-photo img{height:auto}
+.cat-hero-photo img,.page-hero-photo img[src*="grey-cat-pink-tulle"]{object-position:center 72%}
+@media(max-width:900px){
+  .page-hero-photo img{aspect-ratio:16/10;max-height:300px;border-radius:44px 10px 10px 10px}
+}
+@media(max-width:720px){
+  .page-hero-photo img{aspect-ratio:16/11;max-height:240px}
+}
+.page-hero-photo img[src*="white-standard-poodle-full"]{object-position:center 18%}

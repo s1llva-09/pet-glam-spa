@@ -38,7 +38,7 @@
 <section class="page-section" aria-labelledby="menu-title">
   <div class="section-heading"><div><p class="eyebrow">SERVICES &amp; PRICING</p><h2 id="menu-title">Book at<br><em>${escape(s.name)}.</em></h2></div><p>Starting prices for the smallest size. Your pet’s weight and coat set the final price.</p></div>
   <div class="menu-groups">${group('dog')}${group('cat')}</div>
-  <p class="pricing-note">Dog grooms add $20 for Doodles, Poodles and long-haired or double-coated breeds. Spa extras and creative color are on the <a href="/#extras">home page</a>.</p>
+  <p class="pricing-note">Dog grooms add $20 for Doodles, Poodles and double-coated breeds. Spa extras and creative color are on the <a href="/#extras">home page</a>.</p>
 </section>
 <section class="page-section split" aria-labelledby="policy-title">
   <div><p class="eyebrow">BEFORE YOU BOOK</p><h2 id="policy-title">Good to<br><em>know.</em></h2></div>
@@ -66,7 +66,7 @@ ${other.map(o => `<section class="other-salon"><p>Closer to ${escape(o.name)}?</
   <header><p class="detail-time">${escape(svc.time)}</p><h2>${escape(svc.title)}</h2><p class="official-name">${escape(svc.official)}</p><p class="detail-from"><small>From</small>${money(from(svc))}</p></header>
   <div class="detail-body">
     <div><h3>What’s included</h3><ul class="included">${svc.includes.map(i => `<li>${check}<span>${escape(i)}</span></li>`).join('')}</ul>${svc.excludes ? `<p class="excludes">${escape(svc.excludes)}</p>` : ''}${svc.note ? `<p class="detail-note">${escape(svc.note)}</p>` : ''}</div>
-    <div><h3>Starting price by weight</h3><table class="weight-table"><tbody>${weights.map((w, i) => `<tr><th scope="row">${escape(w)}</th><td>${money(svc.prices[i])}</td></tr>`).join('')}</tbody></table>${pet === 'dog' ? '<p class="excludes">+$20 for Doodles, Poodles and long-haired or double-coated breeds.</p>' : ''}</div>
+    <div><h3>Starting price by weight</h3><table class="weight-table"><tbody>${weights.map((w, i) => `<tr><th scope="row">${escape(w)}</th><td>${money(svc.prices[i])}</td></tr>`).join('')}</tbody></table>${pet === 'dog' ? '<p class="excludes">+$20 for Doodles, Poodles and double-coated breeds.</p>' : ''}</div>
   </div>
   <div class="detail-foot"><span>Book ${escape(svc.title)} at</span>${data.salons.map(s => `<a class="button ${s.id === P.salon().id ? 'button-pink' : 'button-outline'}" data-where="${s.id}" href="${escape(P.bookUrl(svc.id, s))}" ${target}>${escape(s.name)}</a>`).join('')}</div>
 </article>`;
@@ -79,7 +79,7 @@ ${other.map(o => `<section class="other-salon"><p>Closer to ${escape(o.name)}?</
     <p class="page-lede">${pet === 'dog' ? 'From a fresh bath to a full breed-specific cut. Every groom includes nails, ears and a bandana or bow.' : 'Low-stress grooming tailored to your cat’s temperament, coat and comfort level.'}</p>
     <div class="jump" role="navigation" aria-label="${petName[pet]} services">${list.map(s => `<a href="#${s.need}">${escape(s.title)} <small>from ${money(from(s))}</small></a>`).join('')}</div>
   </div>
-  <figure class="page-hero-photo"><img src="/media/${pet === 'dog' ? 'john/white-standard-poodle-full' : 'john/scottish-fold-leopard'}-1000.webp" srcset="/media/${pet === 'dog' ? 'john/white-standard-poodle-full' : 'john/scottish-fold-leopard'}-560.webp 560w, /media/${pet === 'dog' ? 'john/white-standard-poodle-full' : 'john/scottish-fold-leopard'}-1000.webp 1000w" sizes="(max-width: 720px) 92vw, 45vw" alt="${pet === 'dog' ? 'A white standard poodle with a show-style groom at Pet Glam Spa' : 'A Scottish Fold cat with a lion cut and leopard-print color at Pet Glam Spa'}" width="1000" height="1000" fetchpriority="high"></figure>
+  <figure class="page-hero-photo"><img src="/media/${pet === 'dog' ? 'john/white-standard-poodle-full' : 'john/grey-cat-pink-tulle'}-1000.webp" srcset="/media/${pet === 'dog' ? 'john/white-standard-poodle-full' : 'john/grey-cat-pink-tulle'}-560.webp 560w, /media/${pet === 'dog' ? 'john/white-standard-poodle-full' : 'john/grey-cat-pink-tulle'}-1000.webp 1000w" sizes="(max-width: 720px) 92vw, 45vw" alt="${pet === 'dog' ? 'A white standard poodle with a show-style groom at Pet Glam Spa' : 'A grey cat with a pink tulle bow and a rhinestone on its forehead at Pet Glam Spa'}" width="1000" height="1000" fetchpriority="high"></figure>
 </section>
 <section class="page-section details">${list.map(card).join('')}</section>
 <section class="page-section results" aria-labelledby="results-title">

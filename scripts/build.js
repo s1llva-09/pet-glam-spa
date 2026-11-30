@@ -130,7 +130,7 @@ const salonPage = (s) => ({ file: `${s.slug}.html`, path: `/${s.slug}`, src: `${
 const petPage = (pet) => { const list = D.core.filter(x => x.pet === pet), from = Math.min(...list.map(minPrice)); const P = pet === 'dog' ? 'Dog' : 'Cat';
   return { file: `${pet}-grooming.html`, path: `/${pet}-grooming`, src: `${pet}-grooming.html`, title: `${P} Grooming Tampa & Largo FL from $${from} | Pet Glam Spa`,
     desc: `${P} grooming at Pet Glam Spa: Glam Bath, Mini Groom and Full Groom from $${from}. See what’s included, prices by weight and book in Tampa Heights or Largo.`,
-    image: pet === 'dog' ? 'john/white-standard-poodle-full' : 'john/scottish-fold-leopard',
+    image: pet === 'dog' ? 'john/white-standard-poodle-full' : 'john/grey-cat-pink-tulle',
     schema: [org, crumbs([['Services & Pricing', '/#services'], [`${P} Grooming`, `/${pet}-grooming`]]),
       { '@type': 'Service', name: `${P} grooming`, serviceType: `${P} grooming`, provider: D.salons.map(s => ({ '@id': `${SITE}/${s.slug}#business` })), areaServed: ['Tampa, FL', 'Largo, FL'],
         offers: list.map(svc => ({ '@type': 'Offer', name: svc.title, priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: minPrice(svc), priceCurrency: 'USD' } })) }] }; };
