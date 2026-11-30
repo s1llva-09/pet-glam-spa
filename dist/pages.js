@@ -26,12 +26,13 @@
     <div class="page-actions">
       <a class="button button-pink" href="${escape(P.bookUrl(null, s))}" ${target}>Book Now</a>
       <a class="button button-outline" href="${P.telHref(s.phone)}">Call ${escape(s.phone)}</a>
+      <a class="button button-outline" href="${P.smsHref(s.text)}">Text ${escape(s.text)}</a>
     </div>
   </div>
   <dl class="salon-facts">
     <div><dt>Address</dt><dd>${escape(s.street)}<br>${escape(s.city)}<br><a class="text-link" href="${escape(P.mapsUrl(s))}" ${target}>Get directions</a></dd></div>
     <div><dt>Hours</dt><dd>${s.hours.map(([d, h]) => `<span class="hours-row"><span>${escape(d)}</span><span>${escape(h)}</span></span>`).join('')}</dd></div>
-    <div><dt>Contact</dt><dd><a href="${P.telHref(s.phone)}">${escape(s.phone)}</a><br><a href="mailto:${escape(s.email)}">Email the spa</a></dd></div>
+    <div><dt>Contact</dt><dd><span class="contact-row"><span>Call</span><a href="${P.telHref(s.phone)}">${escape(s.phone)}</a></span><span class="contact-row"><span>Text</span><a href="${P.smsHref(s.text)}">${escape(s.text)}</a></span><a href="mailto:${escape(s.email)}">Email the spa</a></dd></div>
     <div class="akc"><dt>Safety</dt><dd><strong>AKC S.A.F.E. Salon</strong>Certified by the American Kennel Club in safety, assurance, fundamentals and education.</dd></div>
   </dl>
 </section>

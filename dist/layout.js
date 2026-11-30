@@ -22,6 +22,9 @@
   const salon = () => find(current);
   const bookUrl = (serviceId, s = salon()) => `${data.square}/location/${s.square}/services${serviceId ? '/' + serviceId : ''}`;
   const telHref = (phone) => 'tel:+1' + phone.replace(/\D/g, '');
+  const smsHref = (phone) => 'sms:+1' + phone.replace(/\D/g, '');
+  const chat = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5Z"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/></svg>';
+  const msgBtn = (cls) => `<a class="msg-btn ${cls}" data-salon-sms href="${smsHref(salon().text)}" aria-label="Text ${salon().name}">${chat}<span>Text</span></a>`;
   const mapsUrl = (s) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`Pet Glam Spa ${s.street} ${s.city}`);
   const escape = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (n) => '$' + n;
@@ -63,6 +66,7 @@ ${navHtml}
 </nav>
 <div class="header-book">
 <p class="book-where">${pin}<span><span class="sr-only">Booking at </span><strong data-salon-name></strong></span><button type="button" class="change-salon" data-change>Change</button></p>
+${msgBtn('msg-header').replace('<span>Text</span>', '<span>Text us</span>')}
 <a class="button button-pink" data-book href="${bookUrl()}" ${target}>Book Now</a>
 </div>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span></span><span></span></button>
@@ -81,6 +85,7 @@ ${navHtml}
 
   const bar = `<div class="mobile-booking" id="mobile-booking">
 <p class="mb-where"><span>Booking at</span><strong data-salon-name></strong><button type="button" class="change-salon" data-change>Change</button></p>
+${msgBtn('msg-bar')}
 <a class="button button-pink" data-book href="${bookUrl()}" ${target}>Book Now</a>
 </div>`;
 
@@ -108,6 +113,7 @@ ${data.salons.map(s => `<button type="button" class="salon-option" data-salon="$
     document.querySelectorAll('[data-book]').forEach(a => { a.href = bookUrl(); a.setAttribute('aria-label', `Book now at ${s.name} on Square`); });
     document.querySelectorAll('[data-salon-name]').forEach(n => { n.textContent = s.name; });
     document.querySelectorAll('[data-salon-tel]').forEach(a => { a.href = telHref(s.phone); });
+    document.querySelectorAll('[data-salon-sms]').forEach(a => { a.href = smsHref(s.text); a.setAttribute('aria-label', `Text ${s.name} at ${s.text}`); });
     document.querySelectorAll('button[data-salon]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.salon === s.id)));
   }
   function setSalon(id, message) {
@@ -195,7 +201,7 @@ ${data.salons.map(s => `<button type="button" class="salon-option" data-salon="$
   });
 
   /* ---------- Public API ---------- */
-  window.PetGlam = { data, salon, find, setSalon, bookUrl, telHref, mapsUrl, openNow, escape, money, link,
+  window.PetGlam = { data, salon, find, setSalon, bookUrl, telHref, smsHref, mapsUrl, openNow, escape, money, link,
     onChange(fn) { listeners.push(fn); } };
 
   render();

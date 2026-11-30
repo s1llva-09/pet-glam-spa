@@ -12,9 +12,9 @@
 
   const salons = [
     { id: 'tampa', slug: 'tampa-heights', name: 'Tampa Heights', square: 'LF1VFTH34RJRD', street: '2307 N Florida Ave', city: 'Tampa, FL 33602',
-      phone: '(813) 405-4105', email: 'Paula.Gonzalez@petglamspa.com', lat: 27.9664691, lng: -82.4592504, week, hours },
+      phone: '(813) 405-4105', text: '(833) 832-9185', email: 'Paula.Gonzalez@petglamspa.com', lat: 27.9664691, lng: -82.4592504, week, hours },
     { id: 'largo', slug: 'largo', name: 'Largo', square: 'LX46Q5J9EW2MV', street: '11600 Seminole Blvd', city: 'Largo, FL 33778',
-      phone: '(863) 528-6631', email: 'john.burns@petglamspa.com', lat: 27.8788434, lng: -82.7876312, week, hours }
+      phone: '(727) 201-4152', text: '(833) 876-6234', email: 'john.burns@petglamspa.com', lat: 27.8788434, lng: -82.7876312, week, hours }
   ];
 
   // Same policy on both Square locations

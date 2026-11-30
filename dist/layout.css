@@ -643,3 +643,26 @@
   .fit-photo::before{content:"";position:absolute;inset:-30px;z-index:-1;background:var(--hero-bg) center/cover no-repeat;filter:blur(24px) saturate(1.15);opacity:.85}
   .fit-photo img,.fit-photo img[src*="white-standard-poodle-full"],.fit-photo img[src*="grey-cat-pink-tulle"]{display:block;aspect-ratio:1/1;object-fit:contain;object-position:center;border-radius:0;background:transparent}
 }
+
+/* ---------- Call & text ---------- */
+.msg-btn{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;white-space:nowrap}
+.msg-header{padding:11px 16px;min-width:0;border:1px solid #ffffff55;border-radius:6px;color:#fff;transition:border-color .2s ease,background .2s ease}
+.msg-header:hover{border-color:var(--pink);background:#ffffff12}
+.msg-btn .ui-icon{width:18px;height:18px}
+.msg-bar{display:none}
+@media(max-width:1179px){
+  .mobile-booking .msg-bar{display:inline-flex;flex:0 0 auto;justify-content:center;width:50px;height:46px;padding:0;margin-left:auto;margin-right:-4px;border:1.5px solid var(--pink);border-radius:6px;color:var(--pink-dark);background:#fff}
+  .mobile-booking .msg-bar span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .mobile-booking .msg-bar .ui-icon{width:21px;height:21px}
+}
+.card-contact{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 0}
+.card-contact a{display:inline-flex;align-items:baseline;gap:7px;font-weight:600}
+.card-contact a span,.contact-row>span{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--pink-dark)}
+.contact-row{display:flex;align-items:baseline;gap:8px}
+.salon-facts .contact-row+a,.salon-facts .contact-row+.contact-row{margin-top:2px}
+.salon-facts dd .contact-row~a{display:inline-block;margin-top:6px}
+@media(max-width:1179px){
+  .mobile-booking .msg-bar{flex-direction:column;gap:2px;width:56px}
+  .mobile-booking .msg-bar span{position:static;width:auto;height:auto;overflow:visible;clip:auto;font-size:10px;line-height:1}
+  .mobile-booking .msg-bar .ui-icon{width:19px;height:19px}
+}
