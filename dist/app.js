@@ -35,7 +35,7 @@
         <h3>${escape(item.title)}</h3><p class="official-name">${escape(item.official)}</p>
         <div class="service-price"><small>From</small>${money(price(item))}</div>
         <p class="price-context">${state.pet === 'cat' ? 'Cats' : 'Dogs'} · ${escape(data.weights[state.pet][state.weight])}${state.pet === 'dog' && state.coat ? ' · $20 coat supplement included' : ''}</p>
-        <ul>${item.features.map(f => `<li>${icon(negative(f) ? 'minus' : 'check')}<span>${escape(f)}</span></li>`).join('')}</ul>
+        <ul>${item.includes.map(f => `<li>${icon('check')}<span>${escape(f)}</span></li>`).join('')}${item.pet === 'cat' && item.need === 'full' ? `<li>${icon('check')}<span>Bath depends on your cat’s tolerance</span></li>` : ''}${item.excludes ? `<li>${icon('minus')}<span>${escape(item.excludes)}</span></li>` : ''}</ul>
         <a class="button ${recommended ? 'button-pink' : 'button-outline'}" href="${escape(P.bookUrl(item.id))}" target="_blank" rel="noopener" aria-label="Book ${escape(item.title)} for ${state.pet === 'cat' ? 'cats' : 'dogs'} at ${escape(s.name)} on Square"><span>Book ${escape(item.title)}</span></a>
       </article>`;
     }).join('');
@@ -47,9 +47,9 @@
     updated('cards');
   }
   function renderComparison(list) {
-    const labels = state.pet === 'dog' ? ['Bath, brush & blow dry','Nails & ears','Face & paw tidy-up','Full-body haircut'] : ['Nails & ears','De-shedding treatment','Bath & blow dry','Haircut or trim'];
+    const labels = state.pet === 'dog' ? ['Bath & blow dry','Brush out','Ear cleaning & anal gland expression','Nail trim','Sanitary, face & paw trim','Custom or breed-specific haircut','Pet-safe cologne & a bandana or bow'] : ['Cat-safe bath & blow dry','Full brush out','De-shedding treatment','Sanitary trim','Mat removal','Nail trim & ear cleaning','Full-body trim, partial trim or lion cut','A bandana or bow'];
     const yes = icon('check') + '<span class="sr-only">Included</span>', no = icon('minus') + '<span class="sr-only">Not included</span>', maybe = '<span class="maybe">Depends on tolerance</span>';
-    const values = state.pet === 'dog' ? [[1,1,1],[1,1,1],[0,1,1],[0,0,1]] : [[1,1,1],[0,1,0],[1,1,2],[0,0,1]];
+    const values = state.pet === 'dog' ? [[1,1,1],[0,1,1],[1,1,1],[1,1,1],[0,1,1],[0,0,1],[1,1,1]] : [[1,1,2],[1,1,0],[0,1,0],[0,1,1],[0,0,1],[1,1,1],[0,0,1],[1,1,0]];
     el('comparison').innerHTML = `<table><caption class="sr-only">${state.pet === 'cat' ? 'Cat' : 'Dog'} grooming service comparison</caption><thead><tr><th scope="col">What’s included</th>${list.map(s => `<th scope="col">${escape(s.title)}</th>`).join('')}</tr></thead><tbody>${labels.map((l,i) => `<tr><th scope="row">${l}</th>${values[i].map(v => `<td>${v === 2 ? maybe : v ? yes : no}</td>`).join('')}</tr>`).join('')}<tr><th scope="row">Starting price</th>${list.map(s => `<td>${money(price(s))}</td>`).join('')}</tr></tbody></table>`;
   }
   function renderExtras() {

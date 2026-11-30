@@ -589,3 +589,41 @@
   .page-hero-photo img{aspect-ratio:16/11;max-height:240px}
 }
 .page-hero-photo img[src*="white-standard-poodle-full"]{object-position:center 18%}
+
+/* ---------- Grooming training ---------- */
+.training-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff}
+.training-facts>div{padding:24px 22px}
+.training-facts>div+div{border-left:1px solid var(--border)}
+.training-facts dt{font-size:11px;font-weight:600;color:var(--pink-dark);margin-bottom:6px}
+.training-facts dd{margin:0;font:400 34px/1.1 Georgia,serif;letter-spacing:-.04em}
+.training-facts p{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.training-note{font-size:13px;color:var(--muted);max-width:340px}
+.pay-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:pay}
+.pay-steps li{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:18px;padding:18px 20px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.pay-steps li:first-child{border-color:var(--pink);background:var(--blush)}
+.pay-amount{font:400 30px/1 Georgia,serif;letter-spacing:-.04em;color:var(--pink-dark)}
+.pay-steps strong{display:block;font-size:14px;margin-bottom:2px}
+.pay-steps li>span:last-child{font-size:12px;color:var(--muted)}
+.training-cta{text-align:center;display:flex;flex-direction:column;align-items:center}
+.training-cta h2{margin-bottom:12px}
+.training-cta>p{font-size:13px;color:var(--muted);max-width:460px}
+.training-cta .button{margin:8px 0 26px}
+.training-disclaimer{font-size:11px!important;line-height:1.7;max-width:620px!important;color:#857a81!important;border-top:1px solid var(--border);padding-top:18px}
+.training-band{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:30px;padding:22px 24px;border-radius:14px;background:var(--ink);color:#fff;transition:transform .25s var(--ease-spa,ease)}
+.training-band:hover{transform:translateY(-2px)}
+.tb-text strong{display:block;font:400 24px/1.15 Georgia,serif;letter-spacing:-.03em}
+.tb-text span{font-size:12px;color:#d9cfd5}
+.tb-cta{flex:0 0 auto;padding:12px 18px;border-radius:6px;background:var(--pink);font-size:12px;font-weight:600}
+@media(max-width:900px){
+  .training-facts{grid-template-columns:1fr 1fr}
+  .training-facts>div:nth-child(3){border-left:0}
+  .training-facts>div:nth-child(n+3){border-top:1px solid var(--border)}
+}
+@media(max-width:720px){
+  .training-facts>div{padding:18px 16px}
+  .training-facts dd{font-size:27px}
+  .pay-steps li{grid-template-columns:92px 1fr;gap:12px;padding:15px 16px}
+  .pay-amount{font-size:25px}
+  .training-band{flex-direction:column;align-items:flex-start;padding:20px}
+  .tb-text strong{font-size:21px}
+}
