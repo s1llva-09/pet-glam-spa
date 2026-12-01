@@ -82,7 +82,7 @@ ${msgBtn('msg-header').replace('<span>Text</span>', '<span>Text us</span>')}
 <div><p>Locations</p>${data.salons.map(s => `<a href="/${s.slug}">${escape(s.name)}</a>`).join('')}<a href="${link('#faqs')}">FAQs</a></div>
 <div><p>Pet Glam Spa</p><a href="/gallery">Grooming Gallery</a><a href="/blog">Blog</a><a href="/careers">Careers</a><a href="/#follow">Follow us</a></div>
 </div>
-<div class="footer-bottom"><span>Design demonstration · Service details pending spa approval</span><span>Designed &amp; developed by Código do Zero</span></div>
+<div class="footer-bottom"><span>© ${new Date().getFullYear()} Pet Glam Spa · Tampa Heights &amp; Largo, FL</span><span>Designed &amp; developed by Código do Zero</span></div>
 </footer>`;
 
   const bar = `<div class="mobile-booking" id="mobile-booking">

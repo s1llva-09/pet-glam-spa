@@ -6,12 +6,12 @@
  *   - writes sitemap.xml and robots.txt
  * Then run scripts/prerender.js so each page ships with its content already in the HTML.
  *
- * SITE_URL decides the canonical domain. Preview: https://petglamspaverceldrop.vercel.app (default)
- * Launch on the real domain:  SITE_URL=https://petglamspa.com node scripts/build.js
+ * SITE_URL decides the canonical domain. Default (live): https://petglamspa.com
+ * Preview-only build:  SITE_URL=https://petglamspaverceldrop.vercel.app node scripts/build.js
  */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'src'), OUT = path.join(ROOT, 'dist');
-const SITE = (process.env.SITE_URL || 'https://petglamspaverceldrop.vercel.app').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://petglamspa.com').replace(/\/$/, '');
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const ctx = { window: {} };
