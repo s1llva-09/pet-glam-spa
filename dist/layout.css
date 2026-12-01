@@ -715,3 +715,13 @@
   .nav-contact p{font-size:16px}
   .nc-btn{padding:11px 12px}
 }
+
+/* ---------- Service guide: only the chosen service on phones ---------- */
+.cards-toggle{display:none}
+@media(max-width:900px){
+  #service-grid:not(.show-all) .service-card:not(.is-recommended){display:none}
+  .cards-toggle{display:flex;align-items:center;justify-content:center;width:100%;margin:12px 0 4px;padding:13px 16px;border:1.5px solid var(--pink);border-radius:8px;background:#fff;color:var(--pink-dark);font-size:13px;font-weight:600}
+}
+/* ---------- Before/after sliders in rows ---------- */
+.ba-row .cmp{max-width:520px}
+.cmp-wide .cmp-frame{aspect-ratio:2/1}

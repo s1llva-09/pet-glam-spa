@@ -204,6 +204,38 @@ ${data.salons.map(s => `<button type="button" class="salon-option" data-salon="$
   });
 
   /* ---------- Public API ---------- */
+  /* ---------- Conversion events (GA4 / Google Ads / GTM) ----------
+     book_now_click: any link to Square booking · call_click: tel: links · text_click: sms: links
+     Params: spa_location (Tampa Heights | Largo), service_name, placement, link_url */
+  const SQUARE_LOC = Object.fromEntries(data.salons.map(s => [s.square, s.name]));
+  const SERVICE_NAME = Object.fromEntries([...data.core.map(s => [s.id, `${s.pet === 'cat' ? 'Cat' : 'Dog'} ${s.title}`]), ...data.extras.filter(x => x.id).map(x => [x.id, x.name]), ['4LA2MNDDD4HYJQXZ4TPTR54O', 'Private Dog Grooming Training']]);
+  const digits = (n) => String(n).replace(/\D/g, '').slice(-10);
+  const placementOf = (a) => {
+    if (a.closest('#mobile-booking')) return 'mobile_bar';
+    if (a.closest('.nav-contact, .nav-book')) return 'mobile_menu';
+    if (a.closest('.site-header')) return 'header';
+    if (a.closest('.site-footer')) return 'footer';
+    if (a.closest('.hero')) return 'hero';
+    if (a.closest('.service-card, #service-grid')) return 'service_card';
+    if (a.closest('#extras')) return 'spa_extras';
+    if (a.closest('#locations, .salon-card')) return 'locations';
+    const pg = document.body.dataset.page || 'page';
+    return pg === 'salon' ? 'location_page' : pg + '_page';
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || typeof window.gtag !== 'function') return;
+    const href = a.getAttribute('href');
+    let name, loc = '';
+    if (/book\.squareup\.com/.test(href)) { name = 'book_now_click'; const m = href.match(/location\/([A-Z0-9]+)/); loc = (m && SQUARE_LOC[m[1]]) || ''; }
+    else if (/^tel:/.test(href)) name = 'call_click';
+    else if (/^sms:/.test(href)) name = 'text_click';
+    else return;
+    if (!loc) { const d = digits(href); const s = data.salons.find(x => digits(x.phone) === d || digits(x.text) === d); loc = s ? s.name : salon().name; }
+    const sid = (href.match(/services\/([A-Z0-9]{24})/) || [])[1];
+    window.gtag('event', name, { spa_location: loc, service_name: (sid && SERVICE_NAME[sid]) || 'All services', placement: placementOf(a), link_url: href, transport_type: 'beacon' });
+  }, true);
+
   window.PetGlam = { data, salon, find, setSalon, bookUrl, telHref, smsHref, mapsUrl, openNow, escape, money, link,
     onChange(fn) { listeners.push(fn); } };
 

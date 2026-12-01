@@ -74,7 +74,7 @@
 <div class="ba-side">${img(b.after, '(max-width: 720px) 46vw, 300px')}<span class="ba-tag ba-tag-after">After</span></div>
 </div><figcaption><strong>${esc(b.name)}</strong><span>${esc(b.service)} · ${esc(b.note)}</span></figcaption></figure>`;
   // Before/after slider: the after photo underneath, the before photo clipped on top
-  const compare = (b) => `<figure class="cmp" style="--pos:50%"><div class="cmp-frame">
+  const compare = (b) => `<figure class="cmp${b.wide ? ' cmp-wide' : ''}" style="--pos:50%"><div class="cmp-frame">
 ${img(b.after, '(max-width: 720px) 92vw, 640px')}
 <div class="cmp-before" aria-hidden="true">${img(b.before, '(max-width: 720px) 92vw, 640px')}</div>
 <span class="cmp-label">Before</span><span class="cmp-label cmp-label-after">After</span>
@@ -88,7 +88,7 @@ ${img(b.after, '(max-width: 720px) 92vw, 640px')}
     root.querySelectorAll('[data-media]').forEach(slot => {
       const kind = slot.dataset.media, skip = Number(slot.dataset.skip) || 0, limit = skip + (Number(slot.dataset.limit) || Infinity);
       let html = '';
-      if (kind === 'pairs') html = beforeAfter.slice(skip, limit).map(pair).join('');
+      if (kind === 'pairs') html = beforeAfter.slice(skip, limit).map(compare).join('');
       if (kind === 'compare') html = beforeAfter.slice(0, 1).map(compare).join('');
       if (kind === 'videos') html = videos.slice(skip, limit).map(video).join('');
       if (kind === 'photos') {

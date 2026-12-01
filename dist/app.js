@@ -75,6 +75,15 @@
     renderCards(); renderExtras();
   }
 
+  /* Phones show only the selected service card; this button reveals the other two */
+  const cardsToggle = el('cards-toggle');
+  if (cardsToggle) cardsToggle.addEventListener('click', () => {
+    const open = el('service-grid').classList.toggle('show-all');
+    cardsToggle.setAttribute('aria-expanded', String(open));
+    cardsToggle.textContent = open ? 'Show only my selection' : 'Compare all 3 services';
+    if (!open) el('service-grid').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+
   document.querySelectorAll('[data-pet]').forEach(b => b.addEventListener('click', () => updatePet(b.dataset.pet)));
   document.querySelectorAll('[data-need]').forEach(b => b.addEventListener('click', () => {
     state.need = b.dataset.need; checked('[data-need]', 'need', state.need); renderCards();

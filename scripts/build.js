@@ -75,6 +75,22 @@ const jobs = [
   jobLocation: D.salons.map(s => { const [city, rest] = s.city.split(', '), [region, zip] = rest.split(' '); return { '@type': 'Place', address: { '@type': 'PostalAddress', streetAddress: s.street, addressLocality: city, addressRegion: region, postalCode: zip, addressCountry: 'US' } }; })
 }));
 
+/* ---------- Tracking: GA4 + Google Ads (gtag) and Google Tag Manager ----------
+   Loaded at runtime only (skipped for automated browsers such as the prerender), so nothing is baked twice. */
+const TRACKING = `<!-- tracking:start -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+if (!navigator.webdriver) {
+  gtag('js', new Date());
+  gtag('config', 'G-TGS07JNTFX');
+  gtag('config', 'AW-186571477576');
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5S3DFNZQ');
+  (function(d){var g=d.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-TGS07JNTFX';d.head.appendChild(g);})(document);
+}
+</script>
+<!-- tracking:end -->`;
+
 /* ---------- Head ---------- */
 function head(html, p) {
   const url = SITE + p.path;
@@ -93,6 +109,8 @@ function head(html, p) {
 <link rel="apple-touch-icon" href="/media/icons/apple-touch-icon.png">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': p.schema }).replace(/</g, '\\u003c')}</script>`;
   return html
+    .replace(/<!-- tracking:start -->[\s\S]*?<!-- tracking:end -->\n?/g, '')
+    .replace(/(<meta charset="utf-8">\n)/i, `$1${TRACKING}\n`)
     .replace(/<meta name="robots"[^>]*>\n?/g, '').replace(/<meta property="og:[^>]*>\n?/g, '').replace(/<meta name="twitter:[^>]*>\n?/g, '')
     .replace(/<link rel="canonical"[^>]*>\n?/g, '').replace(/<link rel="apple-touch-icon"[^>]*>\n?/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '')
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(p.title)}</title>`)
