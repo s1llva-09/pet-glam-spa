@@ -92,12 +92,14 @@ if (!navigator.webdriver) {
 <!-- tracking:end -->`;
 
 /* ---------- Head ---------- */
+// Registered trademark: page titles show "Pet Glam Spa®" (first mention).
+const tm = (t) => t.replace(/Pet Glam Spa(?!®)/, 'Pet Glam Spa®');
 function head(html, p) {
   const url = SITE + p.path;
   const tags = `<link rel="canonical" href="${url}">
 <meta property="og:site_name" content="Pet Glam Spa">
 <meta property="og:type" content="${p.type || 'website'}">
-<meta property="og:title" content="${esc(p.ogTitle || p.title)}">
+<meta property="og:title" content="${esc(tm(p.ogTitle || p.title))}">
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/media/og/${p.image.replace('/', '-')}.jpg">
@@ -113,12 +115,12 @@ function head(html, p) {
     .replace(/(<meta charset="utf-8">\n)/i, `$1${TRACKING}\n`)
     .replace(/<meta name="robots"[^>]*>\n?/g, '').replace(/<meta property="og:[^>]*>\n?/g, '').replace(/<meta name="twitter:[^>]*>\n?/g, '')
     .replace(/<link rel="canonical"[^>]*>\n?/g, '').replace(/<link rel="apple-touch-icon"[^>]*>\n?/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '')
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(p.title)}</title>`)
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(tm(p.title))}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(p.desc)}">`)
     .replace(/<meta name="theme-color" content="[^"]*">/, '<meta name="theme-color" content="#000000">')
     .replace(/(<meta name="viewport"[^>]*>)/, `$1\n${tags}`);
 }
-const fromShell = (p, main, scripts) => shell.replace('{{title}}', esc(p.title)).replace('{{desc}}', esc(p.desc)).replace('{{page}}', p.page)
+const fromShell = (p, main, scripts) => shell.replace('{{title}}', esc(tm(p.title))).replace('{{desc}}', esc(p.desc)).replace('{{page}}', p.page)
   .replace('{{scripts}}', scripts.map(s => `<script src="/${s}" defer></script>`).join('\n')).replace('{{main}}', main);
 
 /* ---------- Blog ---------- */

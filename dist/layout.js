@@ -44,7 +44,7 @@
 
   /* ---------- Shared markup ---------- */
   const mark = (size) => `<img class="brand-mark" src="/media/brand/logo-round-176.webp" srcset="/media/brand/logo-round-176.webp 176w, /media/brand/logo-round-352.webp 352w" sizes="${size}px" alt="" width="${size}" height="${size}">`;
-  const brand = (size) => `${mark(size)}<b class="brand-text">Pet Glam Spa<small>BOUTIQUE · GROOMING · WELLNESS</small></b>`;
+  const brand = (size) => `${mark(size)}<b class="brand-text">Pet Glam Spa<sup class="tm">®</sup><small>BOUTIQUE · GROOMING · WELLNESS</small></b>`;
   const pin = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   const target = 'target="_blank" rel="noopener"';
 
@@ -61,7 +61,7 @@
 <div class="reading-progress" aria-hidden="true"><span></span></div>
 <div class="nav-shell">
 <a class="brand-logo" href="/" tabindex="-1" aria-hidden="true">${mark(60)}</a>
-<a class="brand" href="/"><b class="brand-text">Pet Glam Spa<small>BOUTIQUE · GROOMING · WELLNESS</small></b></a>
+<a class="brand" href="/"><b class="brand-text">Pet Glam Spa<sup class="tm">®</sup><small>BOUTIQUE · GROOMING · WELLNESS</small></b></a>
 <nav id="navigation" class="site-nav" aria-label="Main navigation">
 ${navHtml}
 <div class="nav-book"><p><span>Booking at</span><strong data-salon-name></strong><button type="button" class="change-salon" data-change>Change</button></p><a class="button button-pink" data-book href="${bookUrl()}" ${target}>Book Now</a>${navContact()}</div>
