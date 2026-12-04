@@ -63,7 +63,7 @@
     extra('Cat Nail Trim',                 [20],  'CGQSP3BLL4NFE3D3FAUZKBIZ', 'care'),
     extra('Nail Grind Finish',             [15],  'ZTJY2PQNJNCIROE2S7X5ZPNI', 'care'),
     extra('Red Light Therapy',             [20],  'LNMX5GUGVQT5N7QT7JZPYNET', 'care', 'Add-on to a grooming or bath service'),
-    extra('De-Matting Coat Recovery',      [29.99], 'X2SCB7WBVTMJPHXPHYH7NV5F', 'care'),
+    extra('De-Matting Coat Recovery',      [30], 'X2SCB7WBVTMJPHXPHYH7NV5F', 'care'),
     extra('Shed Control Treatment',        [20],  'RLZQLJHSSV6RGWH6AQOGT65O', 'care'),
     extra('Gland Relief',                  [15],  '7IWTMDES5DKPUP33XAGBXUCI', 'care'),
     extra('Flea & Tick Shampoo',           [25],  'SPZVMED7236S2RHO4C374ST4', 'care', ADDON),
