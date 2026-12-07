@@ -85,6 +85,7 @@
     else if (!v('Preferred location')) msg = 'Choose your preferred location.';
     else if (!form.checkValidity()) msg = 'Please fill in your name, a valid email, your phone, years of experience and your experience.';
     else if (!form.querySelector('[name="Available days"]:checked')) msg = 'Pick at least one day you are available.';
+    else if (!form.querySelector('[name="Languages"]:checked') && !form.querySelector('[name="Other languages"]').value.trim()) msg = 'Tell us which languages you speak.';
     else if (total() > LIMIT) msg = `Your files add up to ${mb(total())}. The limit is 10 MB in total.`;
     if (msg) {
       e.preventDefault(); showError(msg);
