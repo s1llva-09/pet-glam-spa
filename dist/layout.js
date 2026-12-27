@@ -30,15 +30,54 @@
   const mapsUrl = (s) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`Pet Glam Spa ${s.street} ${s.city}`);
   const escape = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (n) => '$' + n;
-  const hourLabel = (h) => (h % 12 || 12) + (h < 12 ? ' am' : ' pm');
-  function openNow(s, date = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }))) {
-    const [open, close] = s.week[date.getDay()] || [];
-    const h = date.getHours() + date.getMinutes() / 60;
-    if (open === undefined) return 'Closed today';
-    if (h < open) return `Opens today at ${hourLabel(open)}`;
-    if (h < close) return `Open today until ${hourLabel(close)}`;
-    const next = s.week[(date.getDay() + 1) % 7];
-    return `Closed now · opens tomorrow at ${hourLabel(next[0])}`;
+  /* ---------- Opening hours (weekly hours + holidays, both can come live from Google) ---------- */
+  const hourLabel = (h) => { const m = Math.round((h % 1) * 60), n = Math.floor(h); return (n % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (n < 12 || n === 24 ? ' am' : ' pm'); };
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const florida = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+  const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const onDay = (s, d) => { const k = isoDay(d); return s.special && k in s.special ? s.special[k] : s.week[d.getDay()] || null; };
+  const span = (h) => h ? `${hourLabel(h[0])} – ${hourLabel(h[1])}` : 'Closed';
+  function holiday(d) {
+    const m = d.getMonth() + 1, n = d.getDate(), w = d.getDay();
+    const fixed = { '1-1': 'New Year’s Day', '6-19': 'Juneteenth', '7-4': 'Independence Day', '12-24': 'Christmas Eve', '12-25': 'Christmas Day', '12-31': 'New Year’s Eve' }[m + '-' + n];
+    if (fixed) return fixed;
+    if (m === 11 && w === 4 && n > 21 && n < 29) return 'Thanksgiving';
+    if (m === 5 && w === 1 && n > 24) return 'Memorial Day';
+    if (m === 9 && w === 1 && n < 8) return 'Labor Day';
+    return '';
+  }
+  // Monday to Sunday, joining days with the same hours: [['Monday – Saturday', '9 am – 6 pm'], ['Sunday', '9 am – 1 pm']]
+  function weekRows(s) {
+    const rows = [];
+    [1, 2, 3, 4, 5, 6, 0].forEach(d => {
+      const text = span(s.week[d]), last = rows[rows.length - 1];
+      if (last && last.text === text) last.to = d; else rows.push({ from: d, to: d, text });
+    });
+    return rows.map(r => [r.from === r.to ? DAYS[r.from] : `${DAYS[r.from]} – ${DAYS[r.to]}`, r.text]);
+  }
+  // Holidays in the next two weeks
+  function holidayRows(s, today = florida()) {
+    const rows = [];
+    for (let i = 0; i < 14; i++) {
+      const d = plus(today, i), k = isoDay(d);
+      if (!s.special || !(k in s.special) || span(s.special[k]) === span(s.week[d.getDay()])) continue;
+      rows.push([`${holiday(d) || DAYS[d.getDay()]}, ${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`, span(s.special[k])]);
+    }
+    return rows;
+  }
+  const hoursHtml = (s) => [...weekRows(s).map(r => [...r, '']), ...holidayRows(s).map(r => [...r, ' is-holiday'])]
+    .map(([d, h, c]) => `<span class="hours-row${c}"><span>${escape(d)}</span><span>${escape(h)}</span></span>`).join('');
+  function openNow(s, date = florida()) {
+    const today = onDay(s, date), h = date.getHours() + date.getMinutes() / 60;
+    if (today && h < today[0]) return `Opens today at ${hourLabel(today[0])}`;
+    if (today && h < today[1]) return `Open today until ${hourLabel(today[1])}`;
+    const lead = today ? 'Closed now' : 'Closed today';
+    for (let i = 1; i < 15; i++) {
+      const next = onDay(s, plus(date, i));
+      if (next) return `${lead} · opens ${i === 1 ? 'tomorrow' : DAYS[plus(date, i).getDay()]} at ${hourLabel(next[0])}`;
+    }
+    return lead;
   }
   const link = (hash) => (home ? '' : '/') + hash;
 
@@ -94,7 +133,7 @@ ${msgBtn('msg-header').replace('<span>Text</span>', '<span>Text us</span>')}
 <div class="sheet-backdrop" data-close></div>
 <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
 <div class="sheet-head"><p id="sheet-title">Choose your spa</p><button type="button" class="sheet-close" data-close aria-label="Close">×</button></div>
-${data.salons.map(s => `<button type="button" class="salon-option" data-salon="${s.id}" aria-pressed="false"><strong>${escape(s.name)}</strong><span>${escape(s.street)} · ${escape(openNow(s))}</span></button>`).join('')}
+${data.salons.map(s => `<button type="button" class="salon-option" data-salon="${s.id}" aria-pressed="false"><strong>${escape(s.name)}</strong><span>${escape(s.street)} · <span data-open-for="${s.id}">${escape(openNow(s))}</span></span></button>`).join('')}
 <button type="button" class="locate" data-locate>${pin}Find my closest spa</button>
 <p class="salon-status" data-salon-status aria-live="polite"></p>
 </div>
@@ -106,6 +145,28 @@ ${data.salons.map(s => `<button type="button" class="salon-option" data-salon="$
   // Pages are prerendered with header and footer in place; the bar and sheet are always rebuilt fresh.
   document.querySelectorAll('#mobile-booking,#salon-sheet').forEach(n => n.remove());
   body.insertAdjacentHTML('beforeend', bar + sheet);
+
+  /* ---------- Live hours from Google ---------- */
+  function paintHours() {
+    data.salons.forEach(s => {
+      document.querySelectorAll(`[data-open-for="${s.id}"],[data-card-book="${s.id}"] [data-open]`).forEach(n => { n.textContent = openNow(s); });
+      document.querySelectorAll(`[data-hours-for="${s.id}"]`).forEach(n => { n.innerHTML = hoursHtml(s); });
+    });
+    document.querySelectorAll('[data-hours-text]').forEach(n => {
+      const same = data.salons.every(s => hoursHtml(s) === hoursHtml(data.salons[0]));
+      n.innerHTML = data.salons.slice(0, same ? 1 : undefined).map(s => (same ? '' : `<strong>${escape(s.name)}</strong><br>`) + [...weekRows(s), ...holidayRows(s)].map(([d, h]) => `${escape(d)}: ${escape(h)}.`).join('<br>')).join('<br>');
+    });
+  }
+  fetch('/api/hours').then(r => r.json()).then(j => {
+    if (!j.ok) return;
+    data.salons.forEach(s => {
+      const g = j.salons[s.id];
+      if (!g) return;
+      s.week = { ...s.week, ...g.week }; s.special = { ...s.special, ...g.special };
+    });
+    paintHours();
+  }).catch(() => {});
+  document.addEventListener('DOMContentLoaded', paintHours);
 
   /* ---------- Rendering ---------- */
   const listeners = [];
@@ -236,7 +297,7 @@ ${data.salons.map(s => `<button type="button" class="salon-option" data-salon="$
     window.gtag('event', name, { spa_location: loc, service_name: (sid && SERVICE_NAME[sid]) || 'All services', placement: placementOf(a), link_url: href, transport_type: 'beacon' });
   }, true);
 
-  window.PetGlam = { data, salon, find, setSalon, bookUrl, telHref, smsHref, mapsUrl, openNow, escape, money, link,
+  window.PetGlam = { data, salon, find, setSalon, bookUrl, telHref, smsHref, mapsUrl, openNow, hoursHtml, escape, money, link,
     onChange(fn) { listeners.push(fn); } };
 
   render();

@@ -8,6 +8,7 @@ Preview: https://petglamspaverceldrop.vercel.app (Vercel project `pet_glam_spa_v
 - `dist/` — the built site that Vercel serves (CSS, JS and prerendered HTML)
 - `media/` — web-ready photos and videos (`john/` = sent by John, `salon/` = from petglamspa.com, `video/`)
 - `api/reviews.js` — Google reviews for Tampa Heights
+- `api/hours.js` — opening hours and holidays of both spas from Google (needs `GOOGLE_PLACES_API_KEY` in Vercel; without it the site uses `week` and `special` in `dist/services.js`)
 - branch `originals` — full-size originals of every photo and video, and the raw blog export
 
 ## Build

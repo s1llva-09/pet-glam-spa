@@ -35,6 +35,9 @@ const org = {
     recognizedBy: { '@type': 'Organization', name: 'American Kennel Club', url: 'https://www.akc.org/' } },
   department: D.salons.map(s => ({ '@id': `${SITE}/${s.slug}#business` }))
 };
+// Holidays in services.js that have not passed yet
+const clock = (h) => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
+const upcoming = (s) => Object.entries(s.special || {}).filter(([d]) => d >= TODAY).map(([d, h]) => ({ '@type': 'OpeningHoursSpecification', validFrom: d, validThrough: d, opens: h ? clock(h[0]) : '00:00', closes: h ? clock(h[1]) : '00:00' }));
 function business(s) {
   const [city, rest] = s.city.split(', '), [region, zip] = rest.split(' ');
   return {
@@ -49,6 +52,7 @@ function business(s) {
     openingHoursSpecification: [
       { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
       { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '09:00', closes: '13:00' }],
+    ...(upcoming(s).length ? { specialOpeningHoursSpecification: upcoming(s) } : {}),
     potentialAction: { '@type': 'ReserveAction', target: { '@type': 'EntryPoint', urlTemplate: bookUrl(s), actionPlatform: ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform'] }, result: { '@type': 'Reservation', name: 'Grooming appointment' } },
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Dog and cat grooming', itemListElement: D.core.map(svc => ({
       '@type': 'Offer', url: bookUrl(s, svc.id), priceCurrency: 'USD',

@@ -8,13 +8,15 @@
 
   // open: [opening hour, closing hour] by weekday, 0 = Sunday
   const week = { 0: [9, 13], 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 18] };
-  const hours = [['Monday – Saturday', '9 am – 6 pm'], ['Sunday', '9 am – 1 pm']];
+  // Holidays: 'YYYY-MM-DD': null = closed, or [opening hour, closing hour]
+  // /api/hours replaces week and special with what is on the Google Business Profile of each spa.
+  const special = { '2027-01-01': null };
 
   const salons = [
     { id: 'tampa', slug: 'tampa-heights', name: 'Tampa Heights', square: 'LF1VFTH34RJRD', street: '2307 N Florida Ave', city: 'Tampa, FL 33602',
-      phone: '(813) 405-4105', text: '(833) 832-9185', email: 'Paula.Gonzalez@petglamspa.com', lat: 27.9664691, lng: -82.4592504, week, hours },
+      phone: '(813) 405-4105', text: '(833) 832-9185', email: 'Paula.Gonzalez@petglamspa.com', lat: 27.9664691, lng: -82.4592504, week, special },
     { id: 'largo', slug: 'largo', name: 'Largo', square: 'LX46Q5J9EW2MV', street: '11600 Seminole Blvd', city: 'Largo, FL 33778',
-      phone: '(727) 201-4152', text: '(833) 876-6234', email: 'john.burns@petglamspa.com', lat: 27.8788434, lng: -82.7876312, week, hours }
+      phone: '(727) 201-4152', text: '(833) 876-6234', email: 'john.burns@petglamspa.com', lat: 27.8788434, lng: -82.7876312, week, special }
   ];
 
   // Same policy on both Square locations
@@ -39,9 +41,8 @@
       includes: ['Bath & blow dry', 'Ear cleaning & anal gland expression', 'Nail trim', 'Pet-safe cologne & a bandana or bow'], excludes: 'No haircut or trimming' },
 
     { pet: 'cat', need: 'full', title: 'Full Groom', official: 'Kitty Glam Signature Groom', prices: [125, 130, 140], id: 'Z22TKKXEBLU7XFQFS7AJFV4G', time: '1 hr 30 min',
-      features: ['Full, partial trim or lion cut', 'Mat removal', 'Nails & ear cleaning', 'Bath depends on your cat’s tolerance'],
-      includes: ['Full-body trim, partial trim or lion cut', 'Sanitary trim & mat removal', 'Nail trim & ear cleaning'],
-      note: 'At both spas, Tampa Heights and Largo, the bath depends on your cat’s tolerance: a dry or wet bath is given only if your cat is comfortable. Every groom is adjusted to your cat’s temperament.' },
+      features: ['Cat-safe bath & blow dry', 'De-shedding treatment', 'Nails, ears & sanitary trim', 'Haircut: full, partial or lion cut'],
+      includes: ['Haircut: full-body trim, partial trim or lion cut', 'De-shedding treatment', 'Cat-safe bath & blow dry', 'Full brush out, sanitary trim & mat removal', 'Nail trim & ear cleaning', 'A bandana or bow'] },
     { pet: 'cat', need: 'mini', title: 'Mini Groom', official: 'Kitty Glamour Package', prices: [95, 105, 115], id: 'M77BGE6MU5BFDDKYGU3XILNV', time: '1 hr',
       features: ['Cat-safe bath & blow dry', 'De-shedding treatment', 'Nails, ears & sanitary trim', 'No haircut'],
       includes: ['De-shedding treatment', 'Cat-safe bath & blow dry', 'Full brush out & sanitary trim', 'Nail trim & ear cleaning', 'A bandana or bow'], excludes: 'Haircut not included' },

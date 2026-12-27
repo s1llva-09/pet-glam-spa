@@ -92,7 +92,8 @@ ${img(b.after, '(max-width: 720px) 92vw, 640px')}
       if (kind === 'compare') html = beforeAfter.slice(0, 1).map(compare).join('');
       if (kind === 'videos') html = videos.slice(skip, limit).map(video).join('');
       if (kind === 'photos') {
-        const list = photos.filter(x => (!slot.dataset.pet || x.pet === slot.dataset.pet) && (!slot.dataset.tag || x.tags.includes(slot.dataset.tag)));
+        const pick = (slot.dataset.list || '').split(',').filter(Boolean);
+        const list = pick.length ? pick.map(n => photos.find(x => x.src === n)).filter(Boolean) : photos.filter(x => (!slot.dataset.pet || x.pet === slot.dataset.pet) && (!slot.dataset.tag || x.tags.includes(slot.dataset.tag)));
         html = list.slice(skip, limit).map(x => photo(x, slot.dataset.sizes)).join('');
       }
       slot.innerHTML = html;

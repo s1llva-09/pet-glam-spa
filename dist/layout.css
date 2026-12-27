@@ -726,3 +726,7 @@
 /* ---------- Before/after sliders in rows ---------- */
 .ba-row .cmp{max-width:520px}
 .cmp-wide .cmp-frame{aspect-ratio:2/1}
+
+/* Holiday hours, listed under the weekly hours */
+.hours-row.is-holiday{color:var(--pink-dark);font-weight:600}
+.hours-row span+span{white-space:nowrap;padding-left:14px}

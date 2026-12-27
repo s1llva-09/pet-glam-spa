@@ -13,16 +13,21 @@
   const petName = { dog: 'Dog', cat: 'Cat' };
 
   /* ---------- Location page ---------- */
+  // Photos on each location page, in order (names from media.js)
+  const salonPhotos = {
+    tampa: 'john/pastel-ears-poodle,john/princess-poodle-window,john/tabby-cat-flowers,john/merle-poodle-face,john/white-standard-poodle-full,john/sheltie-groom,john/white-pomeranian-halloween,salon/yorkie-bow',
+    largo: 'john/merle-doodle-pink,john/pomeranian-blush-bowtie,john/scottish-fold-leopard,john/doodle-pigtails,john/schnauzer-pink-wall,john/white-doodle-face,john/grey-cat-pink-tulle,john/apricot-poodle-face'
+  };
   function salonPage(s) {
     const other = data.salons.filter(x => x.id !== s.id);
-    const row = (svc) => `<li><a href="/${svc.pet}-grooming#${svc.need}"><strong>${escape(petName[svc.pet])} ${escape(svc.title)}</strong><span>${escape(svc.time)}${svc.pet === 'cat' && svc.need === 'full' ? ' · Bath depends on your cat’s tolerance' : ''}</span></a><span class="row-price"><small>From</small>${money(from(svc))}</span><a class="button button-outline" href="${escape(P.bookUrl(svc.id, s))}" ${target}>Book</a></li>`;
+    const row = (svc) => `<li><a href="/${svc.pet}-grooming#${svc.need}"><strong>${escape(petName[svc.pet])} ${escape(svc.title)}</strong><span>${escape(svc.time)}${svc.pet === 'cat' && svc.need === 'full' ? ' · Bath and haircut included' : ''}</span></a><span class="row-price"><small>From</small>${money(from(svc))}</span><a class="button button-outline" href="${escape(P.bookUrl(svc.id, s))}" ${target}>Book</a></li>`;
     const group = (pet) => `<div class="menu-group"><h3>${petName[pet]} grooming</h3><ul class="menu-rows">${data.core.filter(x => x.pet === pet).sort((a, b) => order.indexOf(a.need) - order.indexOf(b.need)).map(row).join('')}</ul><a class="text-link" href="/${pet}-grooming">What’s included in ${pet} grooming</a></div>`;
     main.innerHTML = `
 <section class="page-hero salon-hero" aria-labelledby="page-title">
   <div class="page-hero-copy">
     <p class="crumbs"><a href="/#locations">Locations</a><span aria-hidden="true">/</span>${escape(s.name)}</p>
     <h1 id="page-title">Pet Glam Spa<br><em>${escape(s.name)}</em></h1>
-    <p class="open-now"><span class="dot" aria-hidden="true"></span>${escape(P.openNow(s))}</p>
+    <p class="open-now"><span class="dot" aria-hidden="true"></span><span data-open-for="${s.id}">${escape(P.openNow(s))}</span></p>
     <div class="page-actions">
       <a class="button button-pink" href="${escape(P.bookUrl(null, s))}" ${target}>Book Now</a>
       <a class="button button-outline" href="${P.telHref(s.phone)}">Call ${escape(s.phone)}</a>
@@ -31,10 +36,14 @@
   </div>
   <dl class="salon-facts">
     <div><dt>Address</dt><dd>${escape(s.street)}<br>${escape(s.city)}<br><a class="text-link" href="${escape(P.mapsUrl(s))}" ${target}>Get directions</a></dd></div>
-    <div><dt>Hours</dt><dd>${s.hours.map(([d, h]) => `<span class="hours-row"><span>${escape(d)}</span><span>${escape(h)}</span></span>`).join('')}</dd></div>
+    <div><dt>Hours</dt><dd data-hours-for="${s.id}">${P.hoursHtml(s)}</dd></div>
     <div><dt>Contact</dt><dd><span class="contact-row"><span>Call</span><a href="${P.telHref(s.phone)}">${escape(s.phone)}</a></span><span class="contact-row"><span>Text</span><a href="${P.smsHref(s.text)}">${escape(s.text)}</a></span><a href="mailto:${escape(s.email)}">Email the spa</a></dd></div>
     <div class="akc"><dt>Safety</dt><dd><strong>AKC S.A.F.E. Salon</strong>Certified by the American Kennel Club in safety, assurance, fundamentals and education.</dd></div>
   </dl>
+</section>
+<section class="page-section results salon-photos" aria-labelledby="photos-title">
+  <div class="section-heading"><div><p class="eyebrow">OUR GROOMS</p><h2 id="photos-title">Groomed with love,<br><em>styled with glam.</em></h2></div><a class="text-link" href="/gallery">See the full Grooming Gallery</a></div>
+  <div class="photo-row" data-media="photos" data-list="${salonPhotos[s.id]}" data-sizes="(max-width: 720px) 46vw, 25vw"></div>
 </section>
 <section class="page-section" aria-labelledby="menu-title">
   <div class="section-heading"><div><p class="eyebrow">SERVICES &amp; PRICING</p><h2 id="menu-title">Book at<br><em>${escape(s.name)}.</em></h2></div><p>Starting prices for the smallest size. Your pet’s weight and coat set the final price.</p></div>
